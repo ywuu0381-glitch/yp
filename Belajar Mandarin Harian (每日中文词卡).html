@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Belajar Mandarin Harian · 每日中文词卡</title>
+<style>
+  :root {
+    --bg: #fdf7f8;
+    --surface: #fffafb;
+    --card: #ffffff;
+    --sub: #fcf1f4;
+    --border: #f2dce2;
+    --border-strong: #e6c2cc;
+    --text: #38292e;
+    --muted: #846f76;
+    --primary: #d45d79;
+    --primary-dark: #b3425d;
+    --primary-light: #fce9ee;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --amber-border: #fcd34d;
+    --purple: #8b5cf6;
+    --purple-bg: #f3e8ff;
+    --purple-border: #d8b4fe;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --green-border: #86efac;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --shadow: 0 2px 10px rgba(212, 93, 121, 0.07);
+    --shadow-md: 0 6px 20px rgba(212, 93, 121, 0.12);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 72px;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+
+  #errorBanner {
+    display: none;
+    background: var(--danger-bg);
+    color: #991b1b;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid #fca5a5;
+  }
+
+  /* 顶部 Header */
+  .header-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 13px;
+    background: linear-gradient(135deg, #e0718b 0%, #d45d79 100%);
+    color: #fff; font-weight: 800; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(212, 93, 121, 0.25);
+  }
+  .title-wrap h1 {
+    margin: 0; font-size: 17px; font-weight: 800;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .badge-count {
+    font-size: 11px; font-weight: 700;
+    background: var(--primary-light); color: var(--primary-dark);
+    padding: 2px 8px; border-radius: 99px;
+  }
+  .subtitle { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* 三大核心模式切换胶囊 */
+  .mode-switch {
+    display: flex;
+    width: 100%;
+    background: var(--primary-light);
+    padding: 4px;
+    border-radius: 13px;
+    gap: 4px;
+  }
+  @media (min-width: 640px) {
+    .mode-switch { width: auto; }
+  }
+  .mode-btn {
+    flex: 1;
+    border: none; background: transparent;
+    padding: 9px 12px; border-radius: 10px;
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .mode-btn.active {
+    background: var(--primary); color: #fff;
+    box-shadow: 0 2px 6px rgba(212, 93, 121, 0.3);
+  }
+
+  /* 工具控制栏 */
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+    margin-bottom: 10px;
+  }
+  .ctrl-group {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff; border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 11px; font-size: 12.5px;
+  }
+  select, button.tool-btn {
+    border: 1px solid var(--border); background: #fff;
+    color: var(--text); border-radius: 11px;
+    padding: 7px 11px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.12s;
+  }
+  select {
+    border: none; background: transparent; outline: none;
+    font-weight: 700; color: var(--primary-dark); padding: 0; font-size: 12.5px;
+  }
+  button.tool-btn:active { transform: scale(0.96); }
+  button.tool-btn.active { background: var(--amber-bg); border-color: var(--amber); color: #92400e; }
+  button.tool-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  button.tool-btn.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+
+  /* 搜索框 */
+  .search-wrap { position: relative; }
+  .search-input {
+    width: 100%; padding: 10px 64px 10px 14px;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: #fff; font-size: 14px; color: var(--text); outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .search-clear {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: var(--primary-light); border: none; border-radius: 8px;
+    padding: 5px 10px; font-size: 12px; color: var(--primary-dark); cursor: pointer; font-weight: 700;
+  }
+
+  /* 艾宾浩斯复习面板 */
+  .ebbinghaus-panel {
+    background: linear-gradient(135deg, #fffafb 0%, #fef0f4 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 15px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .eb-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px;
+  }
+  .eb-title { font-size: 13.5px; font-weight: 800; color: var(--primary-dark); }
+  .eb-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .eb-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .eb-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff; border: 1px solid var(--border-strong);
+    padding: 5px 10px; border-radius: 99px;
+    font-size: 12px; font-weight: 600; color: var(--primary-dark); cursor: pointer;
+  }
+  .eb-chip .eb-remain {
+    background: var(--amber-bg); color: #92400e;
+    padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 700;
+  }
+  .eb-chip.done .eb-remain {
+    background: var(--green-bg); color: #15803d;
+  }
+  .eb-note { font-size: 12.5px; color: var(--muted); }
+
+  /* 横向滑动栏 */
+  .scroll-row {
+    display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .scroll-row::-webkit-scrollbar { display: none; }
+  .pill {
+    flex-shrink: 0; border: 1px solid var(--border); background: #fff;
+    padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600;
+    color: var(--muted); cursor: pointer;
+  }
+  .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .pill.review-pill.active { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .pill.eb-pill.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+  /* 状态栏 */
+  .status-bar {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 13px; padding: 10px 14px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .stats-badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+  .stat-chip { padding: 3px 10px; border-radius: 99px; font-weight: 700; }
+
+  /* 分栏标题 */
+  .section-divider {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    margin: 12px 0 10px; padding: 9px 13px; border-radius: 12px;
+    font-size: 13.5px; font-weight: 800;
+  }
+  .section-divider.core {
+    background: var(--primary-light); color: var(--primary-dark);
+    border-left: 4px solid var(--primary);
+  }
+  .section-divider.extra {
+    background: var(--purple-bg); color: var(--purple);
+    border-left: 4px solid var(--purple); margin-top: 20px;
+  }
+
+  /* 响应式卡片网格：手机单列，平板/桌面双列 */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 15px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .card.mastered { border-color: var(--green-border); background: #f8fff9; border-left: 4px solid var(--green); }
+  .card.review { border-color: var(--amber-border); background: #fffdf7; border-left: 4px solid var(--amber); }
+  .card.extra-card { border-color: var(--purple-border); background: #fdfaff; }
+  .card.loop-active { box-shadow: 0 0 0 3px rgba(212, 93, 121, 0.3); border-color: var(--primary); }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .word-title { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; cursor: pointer; }
+  .word-id { font-size: 11px; color: #b59ea5; font-weight: 700; }
+  .hanzi-text { font-size: 26px; font-weight: 800; color: #2a1c21; letter-spacing: 1px; line-height: 1.2; }
+  .speak-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--primary-light); color: var(--primary-dark); font-size: 14px;
+  }
+
+  .status-btn {
+    border: 1px solid var(--border); background: #fdf7f8;
+    padding: 6px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; color: var(--muted);
+  }
+  .status-btn.review { background: var(--amber-bg); border-color: var(--amber); color: #b45309; }
+  .status-btn.mastered { background: var(--green-bg); border-color: var(--green); color: #15803d; }
+  .del-btn {
+    border: 1px solid #fecaca; background: #fff5f5; color: var(--danger);
+    width: 28px; height: 28px; border-radius: 50%; font-size: 12px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 6px 0 8px; }
+  .pinyin-text { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+  .pos-tag { font-size: 11px; font-style: italic; color: var(--muted); background: #f7eef0; padding: 2px 7px; border-radius: 6px; }
+  .cat-tag { font-size: 11px; background: var(--sub); color: var(--muted); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+  .extra-badge {
+    font-size: 11px; background: var(--purple-bg); color: var(--purple);
+    border: 1px solid var(--purple-border); padding: 2px 8px; border-radius: 99px; font-weight: 700;
+  }
+
+  .meaning { font-size: 15.5px; font-weight: 700; color: var(--text); margin-bottom: 11px; cursor: pointer; }
+
+  /* 盲背遮挡 */
+  .blind-arti .meaning, .blind-arti .ex-id { filter: blur(6px); user-select: none; transition: filter 0.15s; }
+  .blind-pinyin .pinyin-text, .blind-pinyin .ex-py { filter: blur(5px); user-select: none; transition: filter 0.15s; }
+  .card.revealed .meaning, .card.revealed .ex-id,
+  .card.revealed .pinyin-text, .card.revealed .ex-py { filter: none !important; }
+
+  /* 例句区 */
+  .example-box {
+    background: var(--sub); border-radius: 12px; padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ex-zh { font-size: 16px; font-weight: 700; color: #2a1c21; line-height: 1.7; }
+  .ex-py { font-size: 12px; color: var(--primary-dark); margin-top: 2px; }
+  .ex-id { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .tok-word {
+    border-bottom: 1.5px dashed #d49ba9;
+    padding: 1px 2px; border-radius: 5px; cursor: pointer;
+    display: inline-block;
+  }
+  .tok-word:hover, .tok-word:active {
+    background: var(--primary-light); color: var(--primary-dark); border-bottom-color: var(--primary);
+  }
+
+  /* 自由范围选择器 */
+  .scope-bar {
+    max-width: 640px; margin: 0 auto 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 15px; padding: 12px 14px; box-shadow: var(--shadow);
+  }
+  .scope-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .scope-custom-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding-top: 9px; border-top: 1px dashed var(--border);
+    font-size: 12.5px; color: var(--text);
+  }
+  .scope-select-box {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #fff; border: 1px solid var(--border);
+    padding: 5px 9px; border-radius: 9px;
+  }
+  .scope-chk {
+    display: inline-flex; align-items: center; gap: 5px;
+    cursor: pointer; font-weight: 700; color: var(--primary-dark);
+  }
+
+  /* 认字自查 & 测验区 */
+  .recall-wrap {
+    max-width: 640px; margin: 0 auto;
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 20px; padding: 22px 18px; box-shadow: var(--shadow-md);
+    text-align: center;
+  }
+  .recall-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 14px; font-size: 13px; color: var(--muted);
+  }
+  .recall-hanzi {
+    font-size: 48px; font-weight: 800; color: #2a1c21;
+    letter-spacing: 2px; margin: 12px 0 6px; cursor: pointer; line-height: 1.2;
+  }
+  .recall-sub {
+    font-size: 15px; color: var(--primary-dark); font-weight: 700;
+    margin-bottom: 18px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .recall-reveal-btn {
+    width: 100%; padding: 15px; border-radius: 14px;
+    border: 2px dashed var(--primary); background: var(--primary-light);
+    color: var(--primary-dark); font-size: 16px; font-weight: 800;
+    cursor: pointer; margin: 8px 0;
+  }
+  .recall-answer-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 15px; padding: 16px; margin-top: 14px; text-align: left;
+    animation: fadeIn 0.16s ease;
+  }
+  .recall-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;
+  }
+  .btn-forgot {
+    padding: 14px 10px; border-radius: 13px; border: 1px solid var(--amber);
+    background: var(--amber-bg); color: #92400e; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .btn-knew {
+    padding: 14px 10px; border-radius: 13px; border: 1px solid var(--green);
+    background: var(--green); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+
+  .quiz-opt {
+    width: 100%; text-align: left; padding: 14px 15px; margin-bottom: 9px;
+    border: 1px solid var(--border); border-radius: 13px; background: #fff;
+    font-size: 14.5px; font-weight: 700; cursor: pointer; color: var(--text);
+  }
+  .quiz-opt.correct { background: var(--green-bg); border-color: var(--green); color: #15803d; }
+  .quiz-opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+  /* 弹窗与提示 */
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(56, 41, 46, 0.48);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 18px; width: 100%; max-width: 440px;
+    padding: 18px; box-shadow: 0 12px 32px rgba(56, 41, 46, 0.24);
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--primary-dark); }
+  .modal-input, .modal-textarea {
+    width: 100%; border: 1px solid var(--border); border-radius: 11px;
+    padding: 10px 12px; font-size: 14px; margin-bottom: 10px; font-family: inherit; outline: none;
+  }
+  .modal-input:focus, .modal-textarea:focus { border-color: var(--primary); }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #38292e; color: #fff; padding: 10px 18px; border-radius: 99px;
+    font-size: 13px; font-weight: 700; z-index: 1200; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s; max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div id="errorBanner"></div>
+
+<div class="container">
+  <!-- 顶部栏 -->
+  <div class="header-box">
+    <div class="header-top">
+      <div class="brand">
+        <div class="logo">中</div>
+        <div class="title-wrap">
+          <h1>Belajar Mandarin Harian <span class="badge-count" id="totalBadge">200 Kata</span></h1>
+          <div class="subtitle">每日中文词卡 · Audio Mandarin · Klik Kata di Contoh · Kurva Ebbinghaus</div>
+        </div>
+      </div>
+
+      <!-- 三大核心模式切换 -->
+      <div class="mode-switch">
+        <button class="mode-btn active" data-action="setMode" data-val="learn">📖 Belajar</button>
+        <button class="mode-btn" data-action="setMode" data-val="recall">🔍 Uji Ingatan</button>
+        <button class="mode-btn" data-action="setMode" data-val="quiz">🎯 Kuis</button>
+      </div>
+    </div>
+
+    <!-- 控制工具栏 -->
+    <div class="toolbar">
+      <div class="ctrl-group">
+        <span>🎙️</span>
+        <select id="voiceSelect"></select>
+        <button class="tool-btn" data-action="testVoice" style="padding:3px 8px;">Tes</button>
+      </div>
+      <button class="tool-btn" id="speedBtn" data-action="toggleSpeed">🔊 1.0x Normal</button>
+      <button class="tool-btn" id="loopBtn" data-action="toggleLoop">▶️ Putar</button>
+      <div class="ctrl-group">
+        <span>🙈</span>
+        <select id="blindSelect">
+          <option value="none">Tampil Semua</option>
+          <option value="arti">Tutup Arti</option>
+          <option value="pinyin">Tutup Pinyin</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <span>Target:</span>
+        <select id="perDaySelect">
+          <option value="10">10/hari</option>
+          <option value="15">15/hari</option>
+          <option value="20" selected>20/hari</option>
+          <option value="30">30/hari</option>
+        </select>
+      </div>
+      <button class="tool-btn primary" data-action="openAddModal">+ Tambah Kata</button>
+      <button class="tool-btn" data-action="openSyncModal">💾 Simpan / Pulihkan</button>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="search-wrap" id="searchSection">
+      <input type="text" class="search-input" id="searchInput" placeholder="Cari Hanzi (汉字), Pinyin, atau arti Bahasa Indonesia...">
+      <button class="search-clear" data-action="clearSearch">Hapus</button>
+    </div>
+  </div>
+
+  <!-- 艾宾浩斯复习提示条 -->
+  <div class="ebbinghaus-panel" id="ebbinghausPanel"></div>
+
+  <!-- 天数与分类滑动条 -->
+  <div id="filterSection">
+    <div class="scroll-row" id="dayTabs"></div>
+    <div class="scroll-row" id="catTabs"></div>
+  </div>
+
+  <!-- 状态栏 -->
+  <div class="status-bar">
+    <div style="font-size:13.5px;font-weight:800;" id="viewTitle">Tugas Day 1</div>
+    <div class="stats-badges">
+      <span class="stat-chip" style="background:var(--purple-bg);color:var(--purple);" id="statExtra">📌 Tambahan: 0</span>
+      <span class="stat-chip" style="background:var(--amber-bg);color:#b45309;" id="statReview">↻ Ulang: 0</span>
+      <span class="stat-chip" style="background:var(--green-bg);color:#15803d;" id="statMastered">★ Hafal: 0</span>
+    </div>
+  </div>
+
+  <!-- 主内容区 -->
+  <div id="mainContent"></div>
+</div>
+
+<!-- 1. 例句逐词点查弹窗 -->
+<div class="modal-mask" id="wordLookupModal" data-action="closeModalOnMask">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:28px;font-weight:800;color:#2a1c21;" id="luWord">-</span>
+        <button class="tool-btn primary" data-action="speakLookupWord">🔊 Dengar</button>
+      </div>
+      <button class="tool-btn" data-action="closeModals">✕</button>
+    </div>
+    <div style="font-size:15px;font-weight:700;color:var(--primary-dark);margin-bottom:8px;" id="luPinyin"></div>
+    <div style="font-size:15px;font-weight:600;background:var(--sub);padding:12px;border-radius:12px;margin-bottom:14px;" id="luMeaning">-</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;" id="luActions"></div>
+  </div>
+</div>
+
+<!-- 2. 进度备份与恢复弹窗（支持进度码 + JSON 文件导入导出） -->
+<div class="modal-mask" id="syncModal" data-action="closeModalOnMask">
+  <div class="modal-card">
+    <h3>💾 Simpan & Pulihkan Progres</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:0;line-height:1.55;">
+      Agar progres tidak hilang saat ganti browser atau hapus cache HP, kamu bisa <strong>Unduh File Backup (.json)</strong> atau <strong>Salin Kode Progres</strong>.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <button class="tool-btn primary" data-action="exportJsonFile">⬇️ Unduh File (.json)</button>
+      <button class="tool-btn purple" data-action="triggerImportFile">⬆️ Impor File (.json)</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+    </div>
+    <textarea class="modal-textarea" id="syncTextarea" rows="4" placeholder="Kode progres akan muncul di sini, atau tempel kode progres lama..."></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+      <button class="tool-btn" data-action="copySyncCode">📋 Salin Kode</button>
+      <button class="tool-btn primary" data-action="restoreSyncCode">📥 Pulihkan dari Kode</button>
+      <button class="tool-btn" data-action="closeModals">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 手动添加生词弹窗 -->
+<div class="modal-mask" id="addModal" data-action="closeModalOnMask">
+  <div class="modal-card">
+    <h3 id="addModalTitle">➕ Tambah Kosakata Baru</h3>
+    <input class="modal-input" id="addHanziIn" placeholder="Hanzi / 汉字 (contoh: 珍珠奶茶)">
+    <input class="modal-input" id="addPinyinIn" placeholder="Pinyin (contoh: zhēnzhū nǎichá)">
+    <input class="modal-input" id="addArtiIn" placeholder="Arti Bahasa Indonesia (contoh: Boba milk tea)">
+    <input class="modal-input" id="addExZhIn" placeholder="Contoh kalimat Mandarin (opsional)">
+    <input class="modal-input" id="addExIdIn" placeholder="Terjemahan contoh kalimat (opsional)">
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="tool-btn" data-action="closeModals">Batal</button>
+      <button class="tool-btn primary" data-action="saveNewWord">Simpan ke Hari Ini</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  // =========================================================================
+  // 1. 8 大分类 + 200 个实用高频中文词汇
+  // 格式: [id, hanzi, pinyin, pos, catIdx, arti, exZhWithPipes, exPinyin, exId]
+  // =========================================================================
+  var CATS = [
+    "Salam & Dasar",
+    "Kata Kerja Inti",
+    "Makanan & Minuman",
+    "Kehidupan Sehari-hari",
+    "Orang & Hubungan",
+    "Waktu & Tempat",
+    "Sifat & Perasaan",
+    "Belanja & Jalan-jalan"
+  ];
+
+  var RAW_WORDS = [
+    // --- 0: Salam & Dasar (1-25) ---
+    [1,"你好","nǐ hǎo","salam",0,"Halo / Apa kabar","你好|，|很高兴|认识|你|！","Nǐ hǎo, hěn gāoxìng rènshi nǐ!","Halo, senang sekali berkenalan denganmu!"],
+    [2,"谢谢","xièxie","v.",0,"Terima kasih","谢谢|你|的|帮助|！","Xièxie nǐ de bāngzhù!","Terima kasih atas bantuanmu!"],
+    [3,"不客气","bú kèqi","ungk.",0,"Sama-sama","不客气|，|这|是|应该|的|。","Bú kèqi, zhè shì yīnggāi de.","Sama-sama, sudah seharusnya."],
+    [4,"对不起","duìbuqǐ","ungk.",0,"Maaf (formal/sungguh)","对不起|，|我|迟到|了|。","Duìbuqǐ, wǒ chídào le.","Maaf, saya terlambat."],
+    [5,"没关系","méi guānxi","ungk.",0,"Tidak apa-apa","没关系|，|慢慢|来|。","Méi guānxi, mànmàn lái.","Tidak apa-apa, pelan-pelan saja."],
+    [6,"再见","zàijiàn","salam",0,"Sampai jumpa","明天|见|，|再见|！","Míngtiān jiàn, zàijiàn!","Sampai ketemu besok, dadah!"],
+    [7,"早上好","zǎoshang hǎo","salam",0,"Selamat pagi","早上好|，|你|睡|得|好|吗|？","Zǎoshang hǎo, nǐ shuì de hǎo ma?","Selamat pagi, apakah tidurmu nyenyak?"],
+    [8,"晚安","wǎn'ān","salam",0,"Selamat malam / Selamat tidur","晚安|，|做|个|好梦|！","Wǎn'ān, zuò gè hǎomèng!","Selamat tidur, mimpi indah ya!"],
+    [9,"请","qǐng","v.",0,"Silakan / Tolong","请|坐|，|请|喝|茶|。","Qǐng zuò, qǐng hē chá.","Silakan duduk, silakan minum teh."],
+    [10,"是","shì","v.",0,"Adalah / Ya","我|是|印尼|人|。","Wǒ shì Yìnní rén.","Saya orang Indonesia."],
+    [11,"不是","bú shì","v.",0,"Bukan","这|不是|我|的|手机|。","Zhè bú shì wǒ de shǒujī.","Ini bukan HP saya."],
+    [12,"有","yǒu","v.",0,"Ada / Punya","你|有|时间|吗|？","Nǐ yǒu shíjiān ma?","Apakah kamu ada waktu?"],
+    [13,"没有","méiyǒu","v.",0,"Tidak ada / Belum","我|今天|没有|课|。","Wǒ jīntiān méiyǒu kè.","Hari ini saya tidak ada kelas."],
+    [14,"好","hǎo","adj.",0,"Baik / Bagus / Oke","好|的|，|没问题|！","Hǎo de, méi wèntí!","Oke, tidak masalah!"],
+    [15,"什么","shénme","pron.",0,"Apa","你|想|吃|什么|？","Nǐ xiǎng chī shénme?","Kamu mau makan apa?"],
+    [16,"谁","shéi","pron.",0,"Siapa","那|个|人|是|谁|？","Nà gè rén shì shéi?","Orang itu siapa?"],
+    [17,"哪里","nǎlǐ","pron.",0,"Di mana","洗手间|在|哪里|？","Xǐshǒujiān zài nǎlǐ?","Toilet ada di mana?"],
+    [18,"怎么","zěnme","pron.",0,"Bagaimana","这|个|字|怎么|读|？","Zhè gè zì zěnme dú?","Huruf ini bagaimana cara bacanya?"],
+    [19,"为什么","wèishénme","pron.",0,"Kenapa / Mengapa","你|为什么|这么|开心|？","Nǐ wèishénme zhème kāixīn?","Kenapa kamu senang sekali?"],
+    [20,"多少","duōshao","pron.",0,"Berapa","这|件|衣服|多少|钱|？","Zhè jiàn yīfu duōshao qián?","Baju ini berapa harganya?"],
+    [21,"这","zhè","pron.",0,"Ini","这|是|我|的|朋友|。","Zhè shì wǒ de péngyou.","Ini adalah teman saya."],
+    [22,"那","nà","pron.",0,"Itu","那|家|店|很|有名|。","Nà jiā diàn hěn yǒumíng.","Toko itu sangat terkenal."],
+    [23,"很","hěn","adv.",0,"Sangat","今天|天气|很|热|。","Jīntiān tiānqì hěn rè.","Cuaca hari ini sangat panas."],
+    [24,"也","yě","adv.",0,"Juga","我|也|很|喜欢|你|。","Wǒ yě hěn xǐhuan nǐ.","Saya juga sangat menyukaimu."],
+    [25,"都","dōu","adv.",0,"Semua / Semuanya","我们|都|爱|吃|中国菜|。","Wǒmen dōu ài chī Zhōngguócài.","Kami semua suka makan masakan Tiongkok."],
+
+    // --- 1: Kata Kerja Inti (26-50) ---
+    [26,"吃","chī","v.",1,"Makan","我|很|喜欢|吃|炸鸡|。","Wǒ hěn xǐhuan chī zhájī.","Saya sangat suka makan ayam goreng."],
+    [27,"喝","hē","v.",1,"Minum","你|想|喝|奶茶|还是|咖啡|？","Nǐ xiǎng hē nǎichá háishì kāfēi?","Kamu mau minum milk tea atau kopi?"],
+    [28,"去","qù","v.",1,"Pergi","周末|我们|去|逛街|吧|！","Zhōumò wǒmen qù guàngjiē ba!","Akhir pekan kita pergi jalan-jalan ke mal yuk!"],
+    [29,"来","lái","v.",1,"Datang","欢迎|你|来|中国|玩|。","Huānyíng nǐ lái Zhōngguó wán.","Selamat datang main ke Tiongkok."],
+    [30,"看","kàn","v.",1,"Melihat / Menonton / Membaca","晚上|我们|一起|看|电影|。","Wǎnshang wǒmen yìqǐ kàn diànyǐng.","Malam nanti kita nonton film bareng."],
+    [31,"听","tīng","v.",1,"Mendengar","我|喜欢|听|中文|歌|。","Wǒ xǐhuan tīng Zhōngwén gē.","Saya suka mendengarkan lagu Mandarin."],
+    [32,"说","shuō","v.",1,"Berbicara / Berkata","我|会|说|一点儿|中文|。","Wǒ huì shuō yìdiǎnr Zhōngwén.","Saya bisa bicara sedikit bahasa Mandarin."],
+    [33,"写","xiě","v.",1,"Menulis","汉字|写|起来|很|有趣|。","Hànzì xiě qǐlái hěn yǒuqù.","Menulis Hanzi terasa sangat menarik."],
+    [34,"买","mǎi","v.",1,"Membeli","我|想|买|一杯|冰美式|。","Wǒ xiǎng mǎi yì bēi bīng měishì.","Saya mau beli segelas es Americano."],
+    [35,"想","xiǎng","v.",1,"Ingin / Berpikir / Rindu","我|每天|都|很|想|你|。","Wǒ měitiān dōu hěn xiǎng nǐ.","Saya sangat merindukanmu setiap hari."],
+    [36,"要","yào","v.",1,"Mau / Perlu / Harus","我|要|一碗|牛肉面|。","Wǒ yào yì wǎn niúròumiàn.","Saya mau semangkuk mi daging sapi."],
+    [37,"喜欢","xǐhuan","v.",1,"Suka","你|喜欢|什么|颜色|？","Nǐ xǐhuan shénme yánsè?","Kamu suka warna apa?"],
+    [38,"爱","ài","v.",1,"Cinta / Sayang","我|爱|你|！","Wǒ ài nǐ!","Aku cinta kamu!"],
+    [39,"知道","zhīdào","v.",1,"Tahu","我|知道|那|家|咖啡店|。","Wǒ zhīdào nà jiā kāfēidiàn.","Saya tahu kafe itu."],
+    [40,"懂","dǒng","v.",1,"Mengerti / Paham","你|听|懂|了|吗|？","Nǐ tīng dǒng le ma?","Apakah kamu paham yang didengar?"],
+    [41,"学习","xuéxí","v.",1,"Belajar","我|每天|学习|二十|个|生词|。","Wǒ měitiān xuéxí èrshí gè shēngcí.","Saya belajar 20 kosakata baru setiap hari."],
+    [42,"工作","gōngzuò","v./n.",1,"Bekerja / Pekerjaan","他|的|工作|很|忙|。","Tā de gōngzuò hěn máng.","Pekerjaannya sangat sibuk."],
+    [43,"睡觉","shuìjiào","v.",1,"Tidur","太|晚|了|，|快|去|睡觉|吧|。","Tài wǎn le, kuài qù shuìjiào ba.","Sudah terlalu malam, cepat tidur ya."],
+    [44,"起床","qǐchuáng","v.",1,"Bangun tidur","我|早上|七点|起床|。","Wǒ zǎoshang qī diǎn qǐchuáng.","Saya bangun tidur jam tujuh pagi."],
+    [45,"等","děng","v.",1,"Menunggu","请|等|我|一下|！","Qǐng děng wǒ yíxià!","Tolong tunggu saya sebentar!"],
+    [46,"给","gěi","v.",1,"Memberi / Untuk","这|是|给|你|的|礼物|。","Zhè shì gěi nǐ de lǐwù.","Ini hadiah untukmu."],
+    [47,"找","zhǎo","v.",1,"Mencari","你|在|找|什么|？","Nǐ zài zhǎo shénme?","Kamu sedang mencari apa?"],
+    [48,"帮","bāng","v.",1,"Membantu","能|帮|我|拍|张|照片|吗|？","Néng bāng wǒ pāi zhāng zhàopiàn ma?","Bisa bantu saya ambilkan foto?"],
+    [49,"玩","wán","v.",1,"Bermain / Jalan-jalan","今天|玩|得|很|开心|！","Jīntiān wán de hěn kāixīn!","Hari ini mainnya seru banget!"],
+    [50,"回家","huíjiā","v.",1,"Pulang ke rumah","你|几点|回家|？","Nǐ jǐ diǎn huíjiā?","Kamu jam berapa pulang ke rumah?"],
+
+    // --- 2: Makanan & Minuman (51-75) ---
+    [51,"米饭","mǐfàn","n.",2,"Nasi putih","老板|，|请|来|两碗|米饭|。","Lǎobǎn, qǐng lái liǎng wǎn mǐfàn.","Bos, tolong dua mangkuk nasi putih."],
+    [52,"面条","miàntiáo","n.",2,"Mi","这|家|店|的|面条|很|好吃|。","Zhè jiā diàn de miàntiáo hěn hǎochī.","Mi di restoran ini sangat enak."],
+    [53,"炸鸡","zhájī","n.",2,"Ayam goreng","脆脆|的|炸鸡|最|好吃|了|！","Cuìcuì de zhájī zuì hǎochī le!","Ayam goreng yang renyah paling enak!"],
+    [54,"火锅","huǒguō","n.",2,"Hotpot / Steamboat","下雨|天|最|适合|吃|火锅|。","Xiàyǔ tiān zuì shìhé chī huǒguō.","Hari hujan paling cocok makan hotpot."],
+    [55,"饺子","jiǎozi","n.",2,"Pangsit / Dumpling","我|会|包|饺子|。","Wǒ huì bāo jiǎozi.","Saya bisa membuat pangsit."],
+    [56,"奶茶","nǎichá","n.",2,"Milk tea / Teh susu","这|杯|奶茶|要|少冰|半糖|。","Zhè bēi nǎichá yào shǎobīng bàntáng.","Milk tea ini es sedikit dan gula setengah ya."],
+    [57,"咖啡","kāfēi","n.",2,"Kopi","我|每天|早上|喝|一杯|咖啡|。","Wǒ měitiān zǎoshang hē yì bēi kāfēi.","Saya minum segelas kopi setiap pagi."],
+    [58,"水","shuǐ","n.",2,"Air","多|喝|温|水|对|身体|好|。","Duō hē wēn shuǐ duì shēntǐ hǎo.","Banyak minum air hangat baik untuk tubuh."],
+    [59,"茶","chá","n.",2,"Teh","中国|茶|很|香|。","Zhōngguó chá hěn xiāng.","Teh Tiongkok sangat harum."],
+    [60,"水果","shuǐguǒ","n.",2,"Buah-buahan","印尼|的|水果|又|甜|又|便宜|。","Yìnní de shuǐguǒ yòu tián yòu piányi.","Buah di Indonesia manis dan murah."],
+    [61,"鸡蛋","jīdàn","n.",2,"Telur ayam","早上|我|吃|了|一个|鸡蛋|。","Zǎoshang wǒ chī le yígè jīdàn.","Pagi ini saya makan sebutir telur."],
+    [62,"牛肉","niúròu","n.",2,"Daging sapi","这|道|牛肉|炒饭|很|香|。","Zhè dào niúròu chǎofàn hěn xiāng.","Nasi goreng sapi ini sangat harum."],
+    [63,"鸡肉","jīròu","n.",2,"Daging ayam","我|不|吃|猪肉|，|吃|鸡肉|。","Wǒ bù chī zhūròu, chī jīròu.","Saya tidak makan babi, saya makan ayam."],
+    [64,"鱼","yú","n.",2,"Ikan","这|条|烤鱼|非常|新鲜|。","Zhè tiáo kǎoyú fēicháng xīnxiān.","Ikan bakar ini sangat segar."],
+    [65,"菜","cài","n.",2,"Sayur / Masakan","今天|我们|点|三|个|菜|吧|。","Jīntiān wǒmen diǎn sān gè cài ba.","Hari ini kita pesan tiga menu saja ya."],
+    [66,"面包","miànbāo","n.",2,"Roti","早餐|我|吃|面包|配|牛奶|。","Zǎocān wǒ chī miànbāo pèi niúnǎi.","Sarapan saya makan roti dengan susu."],
+    [67,"蛋糕","dàngāo","n.",2,"Kue / Cake","这|个|草莓|蛋糕|太|可爱|了|！","Zhè gè cǎoméi dàngāo tài kě'ài le!","Kue stroberi ini lucu banget!"],
+    [68,"好吃","hǎochī","adj.",2,"Enak (makanan)","哇|，|这|个|真|好吃|！","Wa, zhè gè zhēn hǎochī!","Wah, ini benar-benar enak!"],
+    [69,"好喝","hǎohē","adj.",2,"Enak (minuman)","这|家|的|奶茶|特别|好喝|。","Zhè jiā de nǎichá tèbié hǎohē.","Milk tea toko ini enak banget."],
+    [70,"辣","là","adj.",2,"Pedas","我|很|能|吃|辣|！","Wǒ hěn néng chī là!","Saya kuat sekali makan pedas!"],
+    [71,"甜","tián","adj.",2,"Manis","不要|太|甜|，|微糖|就|好|。","Búyào tài tián, wēitáng jiù hǎo.","Jangan terlalu manis, sedikit gula saja."],
+    [72,"酸","suān","adj.",2,"Asam","这|个|柠檬|有点儿|酸|。","Zhè gè níngméng yǒudiǎnr suān.","Lemon ini agak asam."],
+    [73,"咸","xián","adj.",2,"Asin","这|碗|汤|稍微|有点儿|咸|。","Zhè wǎn tāng shāowēi yǒudiǎnr xián.","Sup ini sedikit keasinan."],
+    [74,"饿","è","adj.",2,"Lapar","我|肚子|饿|了|，|快|去|吃饭|！","Wǒ dùzi è le, kuài qù chīfàn!","Perutku lapar, ayo cepat makan!"],
+    [75,"饱","bǎo","adj.",2,"Kenyang","我|吃|饱|了|，|谢谢|！","Wǒ chī bǎo le, xièxie!","Saya sudah kenyang, terima kasih!"],
+
+    // --- 3: Kehidupan Sehari-hari (76-100) ---
+    [76,"手机","shǒujī","n.",3,"HP / Ponsel","我|的|手机|快|没电|了|。","Wǒ de shǒujī kuài méidiàn le.","Baterai HP saya hampir habis."],
+    [77,"电脑","diànnǎo","n.",3,"Komputer / Laptop","我|用|电脑|工作|。","Wǒ yòng diànnǎo gōngzuò.","Saya bekerja menggunakan laptop."],
+    [78,"衣服","yīfu","n.",3,"Baju / Pakaian","这|件|衣服|很|适合|你|。","Zhè jiàn yīfu hěn shìhé nǐ.","Baju ini sangat cocok untukmu."],
+    [79,"鞋子","xiézi","n.",3,"Sepatu","这|双|鞋子|穿|着|很|舒服|。","Zhè shuāng xiézi chuān zhe hěn shūfu.","Sepatu ini sangat nyaman dipakai."],
+    [80,"包","bāo","n.",3,"Tas","你|的|新|包|真|好看|！","Nǐ de xīn bāo zhēn hǎokàn!","Tas barumu bagus sekali!"],
+    [81,"钱","qián","n.",3,"Uang","可以|用|手机|付|钱|吗|？","Kěyǐ yòng shǒujī fù qián ma?","Bisa bayar pakai HP tidak?"],
+    [82,"家","jiā","n.",3,"Rumah / Keluarga","我|已经|到|家|了|。","Wǒ yǐjīng dào jiā le.","Saya sudah sampai rumah."],
+    [83,"房间","fángjiān","n.",3,"Kamar / Ruangan","这|个|房间|又|干净|又|大|。","Zhè gè fángjiān yòu gānjìng yòu dà.","Kamar ini bersih dan luas."],
+    [84,"天气","tiānqì","n.",3,"Cuaca","雅加达|的|天气|很|暖和|。","Yǎjiādá de tiānqì hěn nuǎnhuo.","Cuaca di Jakarta hangat."],
+    [85,"下雨","xiàyǔ","v.",3,"Turun hujan","外面|下雨|了|，|记得|带|伞|。","Wàimiàn xiàyǔ le, jìde dài sǎn.","Di luar hujan, ingat bawa payung."],
+    [86,"电影","diànyǐng","n.",3,"Film","这|部|电影|很|感人|。","Zhè bù diànyǐng hěn gǎnrén.","Film ini sangat menyentuh."],
+    [87,"音乐","yīnyuè","n.",3,"Musik","我|喜欢|一边|看书|一边|听|音乐|。","Wǒ xǐhuan yìbiān kànshū yìbiān tīng yīnyuè.","Saya suka baca buku sambil dengar musik."],
+    [88,"照片","zhàopiàn","n.",3,"Foto","这|张|照片|拍|得|真|美|！","Zhè zhāng zhàopiàn pāi de zhēn měi!","Foto ini hasil jepretannya cantik sekali!"],
+    [89,"书","shū","n.",3,"Buku","我|正在|看|一本|中文|书|。","Wǒ zhèngzài kàn yìběn Zhōngwén shū.","Saya sedang membaca sebuah buku Mandarin."],
+    [90,"问题","wèntí","n.",3,"Masalah / Pertanyaan","有|问题|随时|问|我|哦|。","Yǒu wèntí suíshí wèn wǒ o.","Kalau ada pertanyaan tanya aku kapan saja ya."],
+    [91,"休息","xiūxi","v.",3,"Istirahat","累|了|就|好好|休息|一下|。","Lèi le jiù hǎohǎo xiūxi yíxià.","Kalau capek istirahatlah dengan baik."],
+    [92,"运动","yùndòng","v./n.",3,"Olahraga","我|周末|喜欢|去|运动|。","Wǒ zhōumò xǐhuan qù yùndòng.","Akhir pekan saya suka berolahraga."],
+    [93,"洗澡","xǐzǎo","v.",3,"Mandi","我|先|去|洗澡|，|待会儿|聊|。","Wǒ xiān qù xǐzǎo, dāihuìr liáo.","Aku mandi dulu ya, nanti ngobrol lagi."],
+    [94,"做饭","zuòfàn","v.",3,"Memasak","今天|晚上|我|给|你|做饭|。","Jīntiān wǎnshang wǒ gěi nǐ zuòfàn.","Malam ini aku masakkan untukmu."],
+    [95,"干净","gānjìng","adj.",3,"Bersih","这|家|酒店|非常|干净|。","Zhè jiā jiǔdiàn fēicháng gānjìng.","Hotel ini sangat bersih."],
+    [96,"衣服","yīfu","n.",3,"Pakaian (cuci/jemur)","今天|太阳|好|，|适合|洗|衣服|。","Jīntiān tàiyáng hǎo, shìhé xǐ yīfu.","Hari ini matahari cerah, cocok cuci baju."],
+    [97,"钥匙","yàoshi","n.",3,"Kunci","别|忘|了|带|钥匙|。","Bié wàng le dài yàoshi.","Jangan lupa bawa kunci."],
+    [98,"药","yào","n.",3,"Obat","感冒|了|要|按时|吃|药|。","Gǎnmào le yào ànshí chī yào.","Kalau flu harus minum obat tepat waktu."],
+    [99,"生病","shēngbìng","v.",3,"Sakit","你|生病|了|吗|？|多|喝|水|。","Nǐ shēngbìng le ma? Duō hē shuǐ.","Kamu sakit? Banyak minum air ya."],
+    [100,"健康","jiànkāng","adj./n.",3,"Sehat / Kesehatan","祝|你|身体|健康|！","Zhù nǐ shēntǐ jiànkāng!","Semoga kamu selalu sehat!"],
+
+    // --- 4: Orang & Hubungan (101-125) ---
+    [101,"我","wǒ","pron.",4,"Saya / Aku","我|正在|学|中文|。","Wǒ zhèngzài xué Zhōngwén.","Saya sedang belajar bahasa Mandarin."],
+    [102,"你","nǐ","pron.",4,"Kamu","你|今天|过|得|怎么样|？","Nǐ jīntiān guò de zěnmeyàng?","Bagaimana harimu hari ini?"],
+    [103,"他","tā","pron.",4,"Dia (laki-laki)","他|是|我|的|男朋友|。","Tā shì wǒ de nánpéngyou.","Dia adalah pacarku."],
+    [104,"她","tā","pron.",4,"Dia (perempuan)","她|长|得|很|漂亮|。","Tā zhǎng de hěn piàoliang.","Dia sangat cantik."],
+    [105,"我们","wǒmen","pron.",4,"Kita / Kami","我们|一起|去|旅行|吧|！","Wǒmen yìqǐ qù lǚxíng ba!","Ayo kita pergi liburan bareng!"],
+    [106,"朋友","péngyou","n.",4,"Teman","她|是|我|最|好|的|朋友|。","Tā shì wǒ zuì hǎo de péngyou.","Dia adalah sahabat terbaikku."],
+    [107,"男朋友","nánpéngyou","n.",4,"Pacar (laki-laki)","我|男朋友|教|我|说|中文|。","Wǒ nánpéngyou jiāo wǒ shuō Zhōngwén.","Pacarku mengajariku bicara Mandarin."],
+    [108,"女朋友","nǚpéngyou","n.",4,"Pacar (perempuan)","我|女朋友|超级|可爱|！","Wǒ nǚpéngyou chāojí kě'ài!","Pacarku super menggemaskan!"],
+    [109,"宝贝","bǎobèi","n.",4,"Sayang / Baby","宝贝|，|今天|辛苦|了|！","Bǎobèi, jīntiān xīnkǔ le!","Sayang, hari ini kamu sudah kerja keras!"],
+    [110,"爸爸","bàba","n.",4,"Ayah / Papa","我|爸爸|很|幽默|。","Wǒ bàba hěn yōumò.","Ayahku sangat humoris."],
+    [111,"妈妈","māma","n.",4,"Ibu / Mama","妈妈|做|的|菜|最|香|。","Māma zuò de cài zuì xiāng.","Masakan mama paling enak."],
+    [112,"哥哥","gēge","n.",4,"Kakak laki-laki","我|哥哥|在|雅加达|工作|。","Wǒ gēge zài Yǎjiādá gōngzuò.","Kakak laki-lakiku kerja di Jakarta."],
+    [113,"姐姐","jiějie","n.",4,"Kakak perempuan","我|姐姐|很|会|打扮|。","Wǒ jiějie hěn huì dǎban.","Kakak perempuanku pintar berdandan."],
+    [114,"弟弟","dìdi","n.",4,"Adik laki-laki","弟弟|还在|上|大学|。","Dìdi háizài shàng dàxué.","Adik laki-lakiku masih kuliah."],
+    [115,"妹妹","mèimei","n.",4,"Adik perempuan","妹妹|喜欢|画画|。","Mèimei xǐhuan huàhuà.","Adik perempuanku suka menggambar."],
+    [116,"家人","jiārén","n.",4,"Keluarga","周末|我|陪|家人|吃饭|。","Zhōumò wǒ péi jiārén chīfàn.","Akhir pekan aku menemani keluarga makan."],
+    [117,"老师","lǎoshī","n.",4,"Guru","老师|讲|得|很|清楚|。","Lǎoshī jiǎng de hěn qīngchu.","Guru menjelaskan dengan sangat jelas."],
+    [118,"老板","lǎobǎn","n.",4,"Bos / Pemilik toko","老板|，|买单|！","Lǎobǎn, mǎidān!","Bos, minta bill / bayar!"],
+    [119,"大家","dàjiā","pron.",4,"Semuanya / Semua orang","大家|早上好|！","Dàjiā zǎoshang hǎo!","Selamat pagi semuanya!"],
+    [120,"名字","míngzi","n.",4,"Nama","你|的|中文|名字|叫|什么|？","Nǐ de Zhōngwén míngzi jiào shénme?","Siapa nama Mandarinmu?"],
+    [121,"聊天","liáotiān","v.",4,"Mengobrol / Chatting","和|你|聊天|很|开心|。","Hé nǐ liáotiān hěn kāixīn.","Ngobrol sama kamu senang banget."],
+    [122,"约会","yuēhuì","v./n.",4,"Kencan / Nge-date","周六|晚上|我们|去|约会|吧|！","Zhōuliù wǎnshang wǒmen qù yuēhuì ba!","Sabtu malam kita nge-date yuk!"],
+    [123,"抱抱","bàobào","v.",4,"Peluk (manja/akrab)","过来|，|给|我|一个|抱抱|。","Guòlái, gěi wǒ yígè bàobào.","Sini, kasih aku pelukan."],
+    [124,"想念","xiǎngniàn","v.",4,"Merindukan","我|非常|想念|你|。","Wǒ fēicháng xiǎngniàn nǐ.","Aku sangat merindukanmu."],
+    [125,"认识","rènshi","v.",4,"Kenal / Berkenalan","很高兴|认识|你|！","Hěn gāoxìng rènshi nǐ!","Senang berkenalan denganmu!"],
+
+    // --- 5: Waktu & Tempat (126-150) ---
+    [126,"今天","jīntiān","n.",5,"Hari ini","今天|是|星期几|？","Jīntiān shì xīngqījǐ?","Hari ini hari apa?"],
+    [127,"明天","míngtiān","n.",5,"Besok","明天|见|哦|！","Míngtiān jiàn o!","Sampai ketemu besok ya!"],
+    [128,"昨天","zuótiān","n.",5,"Kemarin","昨天|我|去|了|海边|。","Zuótiān wǒ qù le hǎibiān.","Kemarin saya pergi ke pantai."],
+    [129,"现在","xiànzài","n.",5,"Sekarang","现在|几点|了|？","Xiànzài jǐ diǎn le?","Sekarang jam berapa?"],
+    [130,"早上","zǎoshang","n.",5,"Pagi","早上|的|空气|很|新鲜|。","Zǎoshang de kōngqì hěn xīnxiān.","Udara pagi sangat segar."],
+    [131,"中午","zhōngwǔ","n.",5,"Siang","中午|我们|吃|什么|？","Zhōngwǔ wǒmen chī shénme?","Siang ini kita makan apa?"],
+    [132,"下午","xiàwǔ","n.",5,"Sore","下午|三点|喝|下午茶|。","Xiàwǔ sān diǎn hē xiàwǔchá.","Jam tiga sore minum teh sore."],
+    [133,"晚上","wǎnshang","n.",5,"Malam","晚上|一起|去|散步|吧|。","Wǎnshang yìqǐ qù sànbù ba.","Malam ini jalan santai bareng yuk."],
+    [134,"周末","zhōumò","n.",5,"Akhir pekan / Weekend","祝|你|周末|愉快|！","Zhù nǐ zhōumò yúkuài!","Selamat berakhir pekan!"],
+    [135,"时间","shíjiān","n.",5,"Waktu","时间|过|得|真|快|！","Shíjiān guò de zhēn kuài!","Waktu berlalu cepat sekali!"],
+    [136,"这里","zhèlǐ","n.",5,"Di sini","这里|的|风景|真|美|。","Zhèlǐ de fēngjǐng zhēn měi.","Pemandangan di sini indah sekali."],
+    [137,"那里","nàlǐ","n.",5,"Di sana","地铁站|就|在|那里|。","Dìtiězhàn jiù zài nàlǐ.","Stasiun MRT ada di sana."],
+    [138,"前面","qiánmiàn","n.",5,"Depan","前面|右转|就|到|了|。","Qiánmiàn yòuzhuǎn jiù dào le.","Di depan belok kanan sudah sampai."],
+    [139,"后面","hòumiàn","n.",5,"Belakang","停车场|在|大楼|后面|。","Tíngchēchǎng zài dàlóu hòumiàn.","Parkiran ada di belakang gedung."],
+    [140,"左边","zuǒbiān","n.",5,"Sebelah kiri","咖啡店|在|左边|。","Kāfēidiàn zài zuǒbiān.","Kafe ada di sebelah kiri."],
+    [141,"右边","yòubiān","n.",5,"Sebelah kanan","出口|在|你|的|右边|。","Chūkǒu zài nǐ de yòubiān.","Pintu keluar ada di sebelah kananmu."],
+    [142,"里面","lǐmiàn","n.",5,"Di dalam","商场|里面|很|凉快|。","Shāngchǎng lǐmiàn hěn liángkuai.","Di dalam mal sangat sejuk."],
+    [143,"外面","wàimiàn","n.",5,"Di luar","外面|太阳|很|大|。","Wàimiàn tàiyáng hěn dà.","Di luar mataharinya terik."],
+    [144,"附近","fùjìn","n.",5,"Sekitar / Dekat sini","附近|有|好吃|的|餐厅|吗|？","Fùjìn yǒu hǎochī de cāntīng ma?","Di sekitar sini ada restoran enak?"],
+    [145,"公司","gōngsī","n.",5,"Kantor / Perusahaan","我|刚|到|公司|。","Wǒ gāng dào gōngsī.","Saya baru sampai kantor."],
+    [146,"学校","xuéxiào","n.",5,"Sekolah / Kampus","学校|旁边|有|很多|小吃|。","Xuéxiào pángbiān yǒu hěn duō xiǎochī.","Di samping kampus banyak jajanan."],
+    [147,"医院","yīyuàn","n.",5,"Rumah sakit","不|舒服|就|去|医院|看看|。","Bù shūfu jiù qù yīyuàn kànkan.","Kalau tidak enak badan periksa ke rumah sakit."],
+    [148,"中国","Zhōngguó","n.",5,"Tiongkok / China","我|很|想|去|中国|旅游|。","Wǒ hěn xiǎng qù Zhōngguó lǚyóu.","Saya ingin sekali liburan ke Tiongkok."],
+    [149,"印尼","Yìnní","n.",5,"Indonesia","印尼|有|很多|美丽|的|海岛|。","Yìnní yǒu hěn duō měilì de hǎidǎo.","Indonesia punya banyak pulau yang indah."],
+    [150,"马上","mǎshàng","adv.",5,"Segera / Sebentar lagi","我|马上|就|到|了|！","Wǒ mǎshàng jiù dào le!","Aku sebentar lagi sampai!"],
+
+    // --- 6: Sifat & Perasaan (151-175) ---
+    [151,"开心","kāixīn","adj.",6,"Senang / Bahagia","和|你|在|一起|我|很|开心|。","Hé nǐ zài yìqǐ wǒ hěn kāixīn.","Bersamamu aku sangat bahagia."],
+    [152,"漂亮","piàoliang","adj.",6,"Cantik / Indah","你|今天|穿|得|真|漂亮|！","Nǐ jīntiān chuān de zhēn piàoliang!","Hari ini penampilanmu cantik sekali!"],
+    [153,"可爱","kě'ài","adj.",6,"Lucu / Menggemaskan","这|只|小猫|太|可爱|了|！","Zhè zhī xiǎomāo tài kě'ài le!","Kucing kecil ini lucu banget!"],
+    [154,"帅","shuài","adj.",6,"Ganteng / Keren","你|新|剪|的|发型|很|帅|。","Nǐ xīn jiǎn de fàxíng hěn shuài.","Potongan rambut barumu keren banget."],
+    [155,"大","dà","adj.",6,"Besar","这|个|商场|非常|大|。","Zhè gè shāngchǎng fēicháng dà.","Mal ini sangat besar."],
+    [156,"小","xiǎo","adj.",6,"Kecil","我|想|买|一个|小|蛋糕|。","Wǒ xiǎng mǎi yígè xiǎo dàngāo.","Saya mau beli kue kecil."],
+    [157,"多","duō","adj.",6,"Banyak","今天|街上|人|真|多|。","Jīntiān jiēshang rén zhēn duō.","Hari ini di jalan orangnya ramai sekali."],
+    [158,"少","shǎo","adj.",6,"Sedikit","奶茶|请|少|放|一点儿|糖|。","Nǎichá qǐng shǎo fàng yìdiǎnr táng.","Milk tea-nya tolong kurangi gulanya ya."],
+    [159,"热","rè","adj.",6,"Panas","今天|好|热|，|想|喝|冰|奶茶|。","Jīntiān hǎo rè, xiǎng hē bīng nǎichá.","Hari ini panas banget, pengen minum es milk tea."],
+    [160,"冷","lěng","adj.",6,"Dingin","空调|太|冷|了|，|穿|件|外套|。","Kōngtiáo tài lěng le, chuān jiàn wàitào.","AC-nya dingin banget, pakai jaket ya."],
+    [161,"快","kuài","adj.",6,"Cepat","高铁|跑|得|真|快|！","Gāotiě pǎo de zhēn kuài!","Kereta cepat jalannya kencang sekali!"],
+    [162,"慢","màn","adj.",6,"Pelan / Lambat","请|说|慢|一点儿|，|谢谢|。","Qǐng shuō màn yìdiǎnr, xièxie.","Tolong bicara sedikit lebih pelan, terima kasih."],
+    [163,"贵","guì","adj.",6,"Mahal","这|个|有点儿|贵|，|能|便宜|点|吗|？","Zhè gè yǒudiǎnr guì, néng piányi diǎn ma?","Ini agak mahal, bisa lebih murah sedikit?"],
+    [164,"便宜","piányi","adj.",6,"Murah","这|家|店|东西|又|好|又|便宜|。","Zhè jiā diàn dōngxi yòu hǎo yòu piányi.","Barang di toko ini bagus dan murah."],
+    [165,"累","lèi","adj.",6,"Capek / Lelah","工作|一|天|，|好|累|啊|。","Gōngzuò yì tiān, hǎo lèi a.","Kerja seharian, capek banget."],
+    [166,"忙","máng","adj.",6,"Sibuk","这|周|有点儿|忙|，|周末|再|约|。","Zhè zhōu yǒudiǎnr máng, zhōumò zài yuē.","Minggu ini agak sibuk, weekend baru janjian ya."],
+    [167,"难","nán","adj.",6,"Susah / Sulit","声调|有点儿|难|，|但|我|能|学会|。","Shēngdiào yǒudiǎnr nán, dàn wǒ néng xuéhuì.","Nada agak susah, tapi aku pasti bisa."],
+    [168,"简单","jiǎndān","adj.",6,"Mudah / Sederhana","这|句|中文|很|简单|！","Zhè jù Zhōngwén hěn jiǎndān!","Kalimat Mandarin ini gampang banget!"],
+    [169,"舒服","shūfu","adj.",6,"Nyaman / Enak badan","吹|着|海风|真|舒服|。","Chuī zhe hǎifēng zhēn shūfu.","Kena angin pantai rasanya nyaman banget."],
+    [170,"生气","shēngqì","adj./v.",6,"Marah","别|生气|了|，|我|请|你|喝|奶茶|！","Bié shēngqì le, wǒ qǐng nǐ hē nǎichá!","Jangan marah lagi ya, aku traktir milk tea!"],
+    [171,"难过","nánguò","adj.",6,"Sedih","别|难过|，|我|一直|陪|着|你|。","Bié nánguò, wǒ yìzhí péi zhe nǐ.","Jangan sedih, aku selalu menemanimu."],
+    [172,"害怕","hàipà","v./adj.",6,"Takut","别|害怕|，|有|我|在|呢|。","Bié hàipà, yǒu wǒ zài ne.","Jangan takut, ada aku di sini."],
+    [173,"重要","zhòngyào","adj.",6,"Penting","你|对|我|来|说|很|重要|。","Nǐ duì wǒ lái shuō hěn zhòngyào.","Kamu sangat penting bagiku."],
+    [174,"棒","bàng","adj.",6,"Hebat / Keren","你|中文|进步|真|大|，|太|棒|了|！","Nǐ Zhōngwén jìnbù zhēn dà, tài bàng le!","Mandarinmu maju pesat, keren banget!"],
+    [175,"加油","jiāyóu","ungk.",6,"Semangat!","明天|考试|加油|哦|！","Míngtiān kǎoshì jiāyóu o!","Semangat untuk ujian besok ya!"],
+
+    // --- 7: Belanja & Jalan-jalan (176-200) ---
+    [176,"商场","shāngchǎng","n.",7,"Mal / Pusat perbelanjaan","周末|我们|去|新|商场|逛逛|。","Zhōumò wǒmen qù xīn shāngchǎng guàngguang.","Weekend kita jalan-jalan ke mal baru yuk."],
+    [177,"餐厅","cāntīng","n.",7,"Restoran","这|家|餐厅|需要|提前|预约|。","Zhè jiā cāntīng xūyào tíqián yùyuē.","Restoran ini perlu reservasi sebelumnya."],
+    [178,"酒店","jiǔdiàn","n.",7,"Hotel","我们|订|了|海边|的|酒店|。","Wǒmen dìng le hǎibiān de jiǔdiàn.","Kami pesan hotel di pinggir pantai."],
+    [179,"机场","jīchǎng","n.",7,"Bandara","去|机场|大约|需要|一个|小时|。","Qù jīchǎng dàyuē xūyào yígè xiǎoshí.","Ke bandara kira-kira butuh satu jam."],
+    [180,"飞机","fēijī","n.",7,"Pesawat","我|已经|上|飞机|了|。","Wǒ yǐjīng shàng fēijī le.","Saya sudah naik pesawat."],
+    [181,"地铁","dìtiě","n.",7,"MRT / Kereta bawah tanah","坐|地铁|又|快|又|方便|。","Zuò dìtiě yòu kuài yòu fāngbiàn.","Naik MRT cepat dan praktis."],
+    [182,"出租车","chūzūchē","n.",7,"Taksi","下雨|了|，|我们|打|出租车|吧|。","Xiàyǔ le, wǒmen dǎ chūzūchē ba.","Hujan nih, kita naik taksi saja ya."],
+    [183,"票","piào","n.",7,"Tiket","我|买|好|两|张|电影|票|了|。","Wǒ mǎi hǎo liǎng zhāng diànyǐng piào le.","Aku sudah beli dua tiket bioskop."],
+    [184,"护照","hùzhào","n.",7,"Paspor","出国|旅行|一定|要|带|护照|。","Chūguó lǚxíng yídìng yào dài hùzhào.","Liburan ke luar negeri wajib bawa paspor."],
+    [185,"行李","xíngli","n.",7,"Bagasi / Koper","我|帮|你|拿|行李|吧|。","Wǒ bāng nǐ ná xíngli ba.","Biar aku bantu bawakan kopermu."],
+    [186,"打折","dǎzhé","v.",7,"Diskon","这|件|裙子|今天|打折|吗|？","Zhè jiàn qúnzi jīntiān dǎzhé ma?","Gaun ini hari ini diskon tidak?"],
+    [187,"买单","mǎidān","v.",7,"Bayar (di restoran) / Minta bill","服务员|，|请|买单|！","Fúwùyuán, qǐng mǎidān!","Pelayan, minta bill!"],
+    [188,"菜单","càidān","n.",7,"Buku menu","请|给|我|看|一下|菜单|。","Qǐng gěi wǒ kàn yíxià càidān.","Tolong lihat buku menunya sebentar."],
+    [189,"推荐","tuījiàn","v.",7,"Rekomendasi","你|有|什么|推荐|的|招牌菜|吗|？","Nǐ yǒu shénme tuījiàn de zhāopáicài ma?","Ada menu andalan yang direkomendasikan?"],
+    [190,"打包","dǎbāo","v.",7,"Bungkus / Take away","吃|不|完|，|请|帮|我|打包|。","Chī bù wán, qǐng bāng wǒ dǎbāo.","Tidak habis, tolong bungkuskan ya."],
+    [191,"试穿","shìchuān","v.",7,"Coba pakai (baju/sepatu)","这|件|衣服|可以|试穿|吗|？","Zhè jiàn yīfu kěyǐ shìchuān ma?","Baju ini boleh dicoba pakai?"],
+    [192,"尺码","chǐmǎ","n.",7,"Ukuran (baju/sepatu)","有|小|一号|的|尺码|吗|？","Yǒu xiǎo yīhào de chǐmǎ ma?","Ada ukuran yang lebih kecil satu nomor?"],
+    [193,"颜色","yánsè","n.",7,"Warna","这|个|包|还有|别的|颜色|吗|？","Zhè gè bāo háiyǒu biéde yánsè ma?","Tas ini ada warna lain tidak?"],
+    [194,"扫码","sǎomǎ","v.",7,"Scan QR code","可以|扫码|付款|吗|？","Kěyǐ sǎomǎ fùkuǎn ma?","Bisa bayar dengan scan QR?"],
+    [195,"堵车","dǔchē","v.",7,"Macet","下班|时间|路上|很|堵车|。","Xiàbān shíjiān lùshang hěn dǔchē.","Jam pulang kerja jalanan sangat macet."],
+    [196,"旅游","lǚyóu","v.",7,"Wisata / Jalan-jalan","我|最|喜欢|和|你|一起|旅游|。","Wǒ zuì xǐhuan hé nǐ yìqǐ lǚyóu.","Aku paling suka liburan bareng kamu."],
+    [197,"海边","hǎibiān","n.",7,"Pantai","去|巴厘岛|海边|看|日落|吧|！","Qù Bālídǎo hǎibiān kàn rìluò ba!","Ayo ke pantai Bali lihat matahari terbenam!"],
+    [198,"打卡","dǎkǎ","v.",7,"Foto di spot hits / Check-in","这|家|网红|咖啡店|很|适合|打卡|。","Zhè jiā wǎnghóng kāfēidiàn hěn shìhé dǎkǎ.","Kafe hits ini cocok banget buat foto-foto."],
+    [199,"礼物","lǐwù","n.",7,"Hadiah / Kado","我|给|你|准备|了|一个|小|礼物|。","Wǒ gěi nǐ zhǔnbèi le yígè xiǎo lǐwù.","Aku menyiapkan hadiah kecil untukmu."],
+    [200,"顺利","shùnlì","adj.",7,"Lancar","祝|你|一路|顺利|！","Zhù nǐ yílù shùnlì!","Semoga perjalananmu lancar!"]
+  ];
+
+  var BASE_WORDS = RAW_WORDS.map(function(r) {
+    return {
+      id: r[0], w: r[1], py: r[2], pos: r[3], cat: CATS[r[4]],
+      m: r[5], exRaw: r[6], exPy: r[7], exId: r[8]
+    };
+  });
+
+  // =========================================================================
+  // 2. 例句全覆盖辅助词典 AUX_DICT: { hanzi: [pinyin, arti] }
+  // =========================================================================
+  var AUX_DICT = {
+    "很高兴":["hěn gāoxìng","sangat senang"],"的":["de","milik / yang (partikel)"],"帮助":["bāngzhù","bantuan"],
+    "应该":["yīnggāi","seharusnya"],"迟到":["chídào","terlambat"],"了":["le","sudah (partikel)"],
+    "慢慢":["mànmàn","pelan-pelan"],"见":["jiàn","bertemu"],"睡":["shuì","tidur"],"得":["de","partikel pelengkap"],
+    "吗":["ma","apakah (partikel tanya)"],"做":["zuò","membuat / melakukan"],"个":["gè","satuan benda/orang"],
+    "好梦":["hǎomèng","mimpi indah"],"坐":["zuò","duduk"],"人":["rén","orang"],"课":["kè","kelas / pelajaran"],
+    "没问题":["méi wèntí","tidak masalah"],"字":["zì","huruf / aksara"],"读":["dú","membaca"],
+    "这么":["zhème","begitu / sangat"],"件":["jiàn","satuan baju"],"家":["jiā","satuan toko / rumah"],
+    "店":["diàn","toko"],"有名":["yǒumíng","terkenal"],"中国菜":["Zhōngguócài","masakan Tiongkok"],
+    "还是":["háishì","atau (dalam pertanyaan)"],"逛街":["guàngjiē","jalan-jalan ke mal"],"吧":["ba","yuk / ya (partikel)"],
+    "欢迎":["huānyíng","selamat datang"],"一起":["yìqǐ","bersama / bareng"],"中文":["Zhōngwén","bahasa Mandarin"],
+    "歌":["gē","lagu"],"会":["huì","bisa (keahlian)"],"一点儿":["yìdiǎnr","sedikit"],
+    "汉字":["Hànzì","huruf Mandarin (Hanzi)"],"起来":["qǐlái","terasa / mulai"],"有趣":["yǒuqù","menarik"],
+    "一杯":["yì bēi","segelas / secangkir"],"冰美式":["bīng měishì","es Americano"],"每天":["měitiān","setiap hari"],
+    "一碗":["yì wǎn","semangkuk"],"牛肉面":["niúròumiàn","mi daging sapi"],"咖啡店":["kāfēidiàn","kafe"],
+    "二十":["èrshí","dua puluh (20)"],"生词":["shēngcí","kosakata baru"],"太":["tài","terlalu / sangat"],
+    "七点":["qī diǎn","jam tujuh"],"一下":["yíxià","sebentar"],"在":["zài","sedang / di"],
+    "能":["néng","bisa / dapat"],"拍":["pāi","memotret / foto"],"张":["zhāng","satuan foto/tiket"],
+    "几点":["jǐ diǎn","jam berapa"],"两碗":["liǎng wǎn","dua mangkuk"],"脆脆":["cuìcuì","renyah"],
+    "最":["zuì","paling"],"天":["tiān","hari"],"适合":["shìhé","cocok"],"包":["bāo","membungkus / membuat"],
+    "杯":["bēi","gelas / cangkir"],"少冰":["shǎobīng","es sedikit"],"半糖":["bàntáng","gula setengah"],
+    "温":["wēn","hangat"],"对":["duì","terhadap / untuk"],"身体":["shēntǐ","tubuh / badan"],
+    "香":["xiāng","harum / wangi"],"又":["yòu","dan juga (又...又...)"],"一个":["yígè","satu / sebuah"],
+    "道":["dào","satuan hidangan"],"炒饭":["chǎofàn","nasi goreng"],"不":["bù","tidak"],
+    "猪肉":["zhūròu","daging babi"],"条":["tiáo","satuan ikan/jalan"],"烤鱼":["kǎoyú","ikan bakar"],
+    "非常":["fēicháng","sangat"],"点":["diǎn","memesan / sedikit"],"三":["sān","tiga (3)"],
+    "早餐":["zǎocān","sarapan"],"配":["pèi","dipadukan dengan"],"牛奶":["niúnǎi","susu"],
+    "草莓":["cǎoméi","stroberi"],"哇":["wa","wah"],"真":["zhēn","sungguh / benar-benar"],
+    "特别":["tèbié","sangat / spesial"],"不要":["búyào","jangan"],"微糖":["wēitáng","gula sedikit"],
+    "就":["jiù","saja / langsung"],"柠檬":["níngméng","lemon"],"有点儿":["yǒudiǎnr","agak / sedikit"],
+    "碗":["wǎn","mangkuk"],"汤":["tāng","sup"],"稍微":["shāowēi","sedikit"],
+    "肚子":["dùzi","perut"],"吃饭":["chīfàn","makan"],"没电":["méidiàn","habis baterai"],
+    "用":["yòng","menggunakan"],"双":["shuāng","sepasang"],"穿":["chuān","memakai (baju/sepatu)"],
+    "着":["zhe","sedang (partikel)"],"新":["xīn","baru"],"好看":["hǎokàn","bagus / cantik"],
+    "可以":["kěyǐ","boleh / bisa"],"付":["fù","membayar"],"已经":["yǐjīng","sudah"],
+    "到":["dào","sampai"],"雅加达":["Yǎjiādá","Jakarta"],"暖和":["nuǎnhuo","hangat"],
+    "记得":["jìde","ingat"],"带":["dài","membawa"],"伞":["sǎn","payung"],"部":["bù","satuan film"],
+    "感人":["gǎnrén","menyentuh hati"],"一边":["yìbiān","sambil (一边...一边...)"],"看书":["kànshū","membaca buku"],
+    "美":["měi","indah / cantik"],"正在":["zhèngzài","sedang"],"一本":["yìběn","sebuah (buku)"],
+    "随时":["suíshí","kapan saja"],"问":["wèn","bertanya"],"哦":["o","ya (partikel lembut)"],
+    "好好":["hǎohǎo","dengan baik"],"先":["xiān","duluan"],"待会儿":["dāihuìr","nanti sebentar"],
+    "聊":["liáo","mengobrol"],"太阳":["tàiyáng","matahari"],"洗":["xǐ","mencuci"],
+    "别":["bié","jangan"],"忘":["wàng","lupa"],"感冒":["gǎnmào","flu / masuk angin"],
+    "按时":["ànshí","tepat waktu"],"祝":["zhù","mendoakan / semoga"],"学":["xué","belajar"],
+    "过":["guò","melewati"],"怎么样":["zěnmeyàng","bagaimana"],"长":["zhǎng","tumbuh / berwajah"],
+    "旅行":["lǚxíng","berwisata / jalan-jalan"],"教":["jiāo","mengajar"],"超级":["chāojí","super"],
+    "辛苦":["xīnkǔ","kerja keras / lelah"],"幽默":["yōumò","humoris"],"打扮":["dǎban","berdandan"],
+    "还在":["háizài","masih sedang"],"上":["shàng","masuk / naik"],"大学":["dàxué","universitas / kuliah"],
+    "画画":["huàhuà","menggambar"],"陪":["péi","menemani"],"讲":["jiǎng","menjelaskan / bicara"],
+    "清楚":["qīngchu","jelas"],"叫":["jiào","dipanggil / bernama"],"和":["hé","dan / dengan"],
+    "周六":["Zhōuliù","hari Sabtu"],"过来":["guòlái","sini / kemari"],"星期几":["xīngqījǐ","hari apa"],
+    "空气":["kōngqì","udara"],"新鲜":["xīnxiān","segar"],"三点":["sān diǎn","jam tiga"],
+    "下午茶":["xiàwǔchá","teh sore"],"散步":["sànbù","jalan santai"],"愉快":["yúkuài","menyenangkan"],
+    "风景":["fēngjǐng","pemandangan"],"地铁站":["dìtiězhàn","stasiun MRT"],"右转":["yòuzhuǎn","belok kanan"],
+    "停车场":["tíngchēchǎng","tempat parkir"],"大楼":["dàlóu","gedung"],"出口":["chūkǒu","pintu keluar"],
+    "凉快":["liángkuai","sejuk"],"刚":["gāng","baru saja"],"旁边":["pángbiān","di samping"],
+    "很多":["hěn duō","banyak sekali"],"小吃":["xiǎochī","jajanan / camilan"],"看看":["kànkan","memeriksa / melihat"],
+    "美丽":["měilì","indah / cantik"],"海岛":["hǎidǎo","pulau"],"只":["zhī","ekor (satuan hewan)"],
+    "小猫":["xiǎomāo","anak kucing"],"剪":["jiǎn","memotong"],"发型":["fàxíng","gaya rambut"],
+    "街上":["jiēshang","di jalan"],"放":["fàng","menaruh / menambahkan"],"糖":["táng","gula"],
+    "冰":["bīng","es"],"空调":["kōngtiáo","AC"],"外套":["wàitào","jaket"],
+    "高铁":["gāotiě","kereta cepat"],"跑":["pǎo","berlari / melaju"],"东西":["dōngxi","barang"],
+    "一":["yì","satu (1)"],"啊":["a","partikel seru"],"周":["zhōu","minggu / pekan"],
+    "再":["zài","lagi / baru"],"约":["yuē","janjian"],"声调":["shēngdiào","nada (Mandarin)"],
+    "但":["dàn","tetapi"],"学会":["xuéhuì","menguasai"],"句":["jù","kalimat"],
+    "吹":["chuī","bertiup"],"海风":["hǎifēng","angin laut"],"一直":["yìzhí","selalu / terus"],
+    "呢":["ne","partikel penegas"],"进步":["jìnbù","kemajuan"],"考试":["kǎoshì","ujian"],
+    "逛逛":["guàngguang","jalan-jalan santai"],"需要":["xūyào","perlu"],"提前":["tíqián","sebelumnya"],
+    "预约":["yùyuē","reservasi"],"订":["dìng","memesan"],"大约":["dàyuē","kira-kira"],
+    "小时":["xiǎoshí","jam"],"方便":["fāngbiàn","praktis"],"打":["dǎ","memesan / naik (taksi)"],
+    "两":["liǎng","dua (2)"],"出国":["chūguó","ke luar negeri"],"一定":["yídìng","pasti / wajib"],
+    "拿":["ná","membawa / mengambil"],"裙子":["qúnzi","gaun / rok"],"服务员":["fúwùyuán","pelayan"],
+    "招牌菜":["zhāopáicài","menu andalan"],"完":["wán","habis / selesai"],"一号":["yīhào","satu nomor"],
+    "还有":["háiyǒu","masih ada"],"别的":["biéde","yang lain"],"付款":["fùkuǎn","membayar"],
+    "下班":["xiàbān","pulang kerja"],"路上":["lùshang","di jalan"],"巴厘岛":["Bālídǎo","Bali"],
+    "日落":["rìluò","matahari terbenam"],"网红":["wǎnghóng","viral / hits"],"准备":["zhǔnbèi","menyiapkan"],
+    "一路":["yílù","sepanjang jalan"]
+  };
+
+  // =========================================================================
+  // 3. 状态管理 & localStorage 安全读写
+  // =========================================================================
+  var STORAGE_KEY = "mandarin_vocab_id_v1";
+  var EBBINGHAUS_INTERVALS = [1, 2, 4, 7, 15];
+
+  var state = {
+    mode: "learn", // learn | recall | quiz
+    day: 1,
+    cat: "Semua",
+    perDay: 20,
+    speed: 1.0,
+    blindMode: "none", // none | arti | pinyin
+    looping: false,
+    loopTimer: null,
+    loopIdx: 0,
+    search: "",
+    statusMap: {}, // hanzi -> "review" | "mastered"
+    customWords: [],
+    testScope: {
+      preset: "range_unmastered", // range_unmastered | ebbinghaus | review_only | custom
+      fromDay: 1,
+      toDay: 1,
+      onlyUnmastered: true,
+      shuffled: false
+    },
+    recallPool: [],
+    recallIdx: 0,
+    recallRevealed: false,
+    recallShowPinyin: false,
+    quizPool: [],
+    quizIdx: 0,
+    quizAnswered: null,
+    quizScore: 0,
+    quizTotal: 0,
+    activeLookup: null
+  };
+
+  function getStatus(item) {
+    if (!item) return "none";
+    return state.statusMap[item.w] || "none";
+  }
+
+  function setStatus(item, st) {
+    if (!item) return;
+    if (st === "none") delete state.statusMap[item.w];
+    else state.statusMap[item.w] = st;
+    saveState();
+  }
+
+  function getTotalDays() {
+    return Math.max(1, Math.ceil(BASE_WORDS.length / state.perDay));
+  }
+
+  function getAllWords() {
+    return BASE_WORDS.concat(state.customWords);
+  }
+
+  function getPlannedWordsForDay(d) {
+    var start = (d - 1) * state.perDay;
+    return BASE_WORDS.slice(start, start + state.perDay);
+  }
+
+  function getExtraWordsForDay(d) {
+    return state.customWords.filter(function(item) {
+      return (parseInt(item.addedDay, 10) || 1) === d;
+    });
+  }
+
+  function getWordsInDayRange(fromD, toD) {
+    var list = [];
+    for (var d = fromD; d <= toD; d++) {
+      list = list.concat(getPlannedWordsForDay(d));
+      list = list.concat(getExtraWordsForDay(d));
+    }
+    return list;
+  }
+
+  function getEbbinghausPlan(currentDay) {
+    var plan = [];
+    for (var i = 0; i < EBBINGHAUS_INTERVALS.length; i++) {
+      var gap = EBBINGHAUS_INTERVALS[i];
+      var targetDay = currentDay - gap;
+      if (targetDay >= 1) {
+        var dayWords = getPlannedWordsForDay(targetDay).concat(getExtraWordsForDay(targetDay));
+        var unmastered = dayWords.filter(function(item) { return getStatus(item) !== "mastered"; });
+        plan.push({
+          targetDay: targetDay,
+          gap: gap,
+          unmasteredCount: unmastered.length,
+          words: dayWords,
+          unmasteredWords: unmastered
+        });
+      }
+    }
+    return plan;
+  }
+
+  function getEbbinghausDueWords(currentDay, onlyUnmastered) {
+    var plan = getEbbinghausPlan(currentDay);
+    var res = [];
+    var seen = {};
+    for (var i = 0; i < plan.length; i++) {
+      var arr = onlyUnmastered ? plan[i].unmasteredWords : plan[i].words;
+      for (var j = 0; j < arr.length; j++) {
+        if (!seen[arr[j].w]) {
+          seen[arr[j].w] = true;
+          res.push(arr[j]);
+        }
+      }
+    }
+    return res;
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var cur = JSON.parse(raw);
+        if (cur.perDay) state.perDay = parseInt(cur.perDay, 10) || 20;
+        if (cur.day) state.day = parseInt(cur.day, 10) || 1;
+        if (cur.speed) state.speed = Number(cur.speed) || 1.0;
+        if (cur.statusMap) state.statusMap = cur.statusMap;
+        if (Array.isArray(cur.customWords)) state.customWords = cur.customWords;
+      }
+      state.testScope.toDay = state.day;
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        perDay: state.perDay,
+        day: state.day,
+        speed: state.speed,
+        statusMap: state.statusMap,
+        customWords: state.customWords
+      }));
+    } catch (e) {}
+  }
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { el.classList.remove("show"); }, 2200);
+  }
+
+  // =========================================================================
+  // 4. 双引擎标准普通话发音（云端 zh-CN 优先 + 本地 zh-CN 回退）
+  // =========================================================================
+  var activeAudio = null;
+  function speakMandarin(text) {
+    if (!text) return;
+    var clean = String(text).replace(/\|/g, "").trim();
+    if (!clean) return;
+    var voiceSel = document.getElementById("voiceSelect");
+    var voiceVal = voiceSel ? voiceSel.value : "cloud";
+
+    if (activeAudio) {
+      try { activeAudio.pause(); } catch (e) {}
+      activeAudio = null;
+    }
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    if (voiceVal === "cloud") {
+      var url = "https://translate.google.com/translate_tts?ie=UTF-8&q=" +
+        encodeURIComponent(clean) + "&tl=zh-CN&client=tw-ob";
+      var audio = new Audio(url);
+      audio.playbackRate = state.speed;
+      activeAudio = audio;
+      var p = audio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function() { speakLocalMandarin(clean); });
+      }
+    } else {
+      speakLocalMandarin(clean);
+    }
+  }
+
+  function speakLocalMandarin(text) {
+    if (!window.speechSynthesis) return;
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "zh-CN";
+      u.rate = state.speed;
+      var voices = window.speechSynthesis.getVoices() || [];
+      var zhVoice = null;
+      for (var i = 0; i < voices.length; i++) {
+        var l = (voices[i].lang || "").toLowerCase();
+        if (l.indexOf("zh-cn") !== -1 || l === "zh") {
+          zhVoice = voices[i];
+          break;
+        }
+      }
+      if (zhVoice) u.voice = zhVoice;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function initVoices() {
+    var sel = document.getElementById("voiceSelect");
+    if (sel) {
+      sel.innerHTML =
+        '<option value="cloud">☁️ Suara Mandarin Standar</option>' +
+        '<option value="local">📱 Suara Lokal HP (zh-CN)</option>';
+    }
+  }
+
+  // =========================================================================
+  // 5. 中文例句逐词点查（基于 | 分隔词元）
+  // =========================================================================
+  function isPunctOnly(str) {
+    return /^[，。！？、；：“”‘’（）\s.,!?]+$/.test(str);
+  }
+
+  function formatClickableChinese(exRaw) {
+    if (!exRaw) return "";
+    var parts = exRaw.split("|");
+    return parts.map(function(tok) {
+      if (!tok) return "";
+      if (isPunctOnly(tok)) return escapeHtml(tok);
+      return '<span class="tok-word" data-action="lookupToken" data-tok="' + escapeHtml(tok) + '">' + escapeHtml(tok) + '</span>';
+    }).join("");
+  }
+
+  function findInBase(hanzi) {
+    for (var i = 0; i < BASE_WORDS.length; i++) {
+      if (BASE_WORDS[i].w === hanzi) return BASE_WORDS[i];
+    }
+    return null;
+  }
+
+  function lookupToken(tok) {
+    if (!tok) return;
+    speakMandarin(tok);
+
+    var foundBase = findInBase(tok);
+    var aux = foundBase ? null : AUX_DICT[tok];
+
+    state.activeLookup = {
+      w: tok,
+      py: foundBase ? foundBase.py : (aux ? aux[0] : ""),
+      m: foundBase ? foundBase.m : (aux ? aux[1] : "Kosakata tambahan dari contoh kalimat"),
+      foundBase: foundBase
+    };
+
+    document.getElementById("luWord").textContent = tok;
+    document.getElementById("luPinyin").textContent = state.activeLookup.py || "(Pinyin)";
+    document.getElementById("luMeaning").textContent = state.activeLookup.m;
+
+    var actBox = document.getElementById("luActions");
+    if (foundBase) {
+      actBox.innerHTML = '<button class="tool-btn primary" data-action="markReviewLookup">↻ Tandai Perlu Diulang</button>';
+    } else {
+      actBox.innerHTML = '<button class="tool-btn purple" data-action="quickAddFromExample">+ Simpan ke Kosakata Day ' + state.day + '</button>';
+    }
+
+    document.getElementById("wordLookupModal").classList.add("show");
+  }
+
+  // =========================================================================
+  // 6. 艾宾浩斯面板与天数/分类渲染
+  // =========================================================================
+  function renderEbbinghausPanel() {
+    var panel = document.getElementById("ebbinghausPanel");
+    if (!panel) return;
+    var plan = getEbbinghausPlan(state.day);
+
+    if (state.day === 1 || plan.length === 0) {
+      panel.innerHTML =
+        '<div class="eb-header"><div class="eb-title">📈 Kurva Ebbinghaus (Saat ini: Day 1)</div></div>' +
+        '<div class="eb-note">Day 1 adalah hari pertama belajar. Besok (Day 2) jadwal ulasan otomatis akan aktif (interval 1, 2, 4, 7, 15 hari).</div>';
+      return;
+    }
+
+    var totalDue = 0;
+    var chips = plan.map(function(p) {
+      totalDue += p.unmasteredCount;
+      var doneCls = p.unmasteredCount === 0 ? " done" : "";
+      var remTxt = p.unmasteredCount === 0 ? "Selesai ✓" : ("Sisa " + p.unmasteredCount);
+      return '<span class="eb-chip' + doneCls + '" data-action="selectDay" data-day="' + p.targetDay + '">' +
+        'Day ' + p.targetDay + ' (' + p.gap + 'h lalu) <span class="eb-remain">' + remTxt + '</span>' +
+      '</span>';
+    }).join("");
+
+    panel.innerHTML =
+      '<div class="eb-header">' +
+        '<div class="eb-title">📈 Kurva Ebbinghaus · Day ' + state.day + ' (Perlu Diulas: ' + totalDue + ' kata)</div>' +
+        '<div class="eb-actions">' +
+          '<button class="tool-btn primary" data-action="launchEbbinghausRecall">🔍 Uji Ingatan Kurva</button>' +
+          '<button class="tool-btn purple" data-action="browseEbbinghausCards">📖 Lihat Kartu</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="eb-chips">' + chips + '</div>';
+  }
+
+  function renderTabs() {
+    var all = getAllWords();
+    document.getElementById("totalBadge").textContent = all.length + " Kata";
+
+    var totalDays = getTotalDays();
+    if (state.day > totalDays) state.day = 1;
+
+    var dayHtml = "";
+    for (var d = 1; d <= totalDays; d++) {
+      var exCnt = getExtraWordsForDay(d).length;
+      var active = (state.cat === "Semua" && !state.search && state.day === d) ? " active" : "";
+      dayHtml += '<button class="pill' + active + '" data-action="selectDay" data-day="' + d + '">Day ' + d + (exCnt ? ' (+' + exCnt + ')' : '') + '</button>';
+    }
+    document.getElementById("dayTabs").innerHTML = dayHtml;
+
+    var cats = ["Semua", "Perlu Diulang", "Kurva Hari Ini"].concat(CATS).concat(["Kosakata Tambahan"]);
+    document.getElementById("catTabs").innerHTML = cats.map(function(c) {
+      var cls = c === "Perlu Diulang" ? " review-pill" : (c === "Kurva Hari Ini" ? " eb-pill" : "");
+      var active = state.cat === c ? " active" : "";
+      var lbl = c === "Perlu Diulang" ? "↻ Perlu Diulang" : (c === "Kurva Hari Ini" ? "📈 Kurva Hari Ini" : (c === "Kosakata Tambahan" ? "📌 Tambahan" : c));
+      return '<button class="pill' + cls + active + '" data-action="selectCat" data-cat="' + escapeHtml(c) + '">' + lbl + '</button>';
+    }).join("");
+
+    var revCnt = 0, masCnt = 0;
+    for (var i = 0; i < all.length; i++) {
+      var st = getStatus(all[i]);
+      if (st === "review") revCnt++;
+      else if (st === "mastered") masCnt++;
+    }
+    document.getElementById("statExtra").textContent = "📌 Tambahan: " + state.customWords.length;
+    document.getElementById("statReview").textContent = "↻ Ulang: " + revCnt;
+    document.getElementById("statMastered").textContent = "★ Hafal: " + masCnt + "/" + all.length;
+  }
+
+  // =========================================================================
+  // 7. 卡片学习模式渲染
+  // =========================================================================
+  function renderCardHtml(item, idxInView) {
+    var st = getStatus(item);
+    var stLabel = st === "mastered" ? "★ Hafal" : (st === "review" ? "↻ Ulang" : "☆ Belum");
+    var isExtra = !!item.addedDay;
+    var cardCls = "card" + (st !== "none" ? " " + st : "") + (isExtra ? " extra-card" : "");
+    var exPlain = (item.exRaw || "").replace(/\|/g, "");
+
+    return '' +
+      '<div class="' + cardCls + '" data-loop-idx="' + idxInView + '">' +
+        '<div>' +
+          '<div class="card-top">' +
+            '<div class="word-title" data-action="speakWord" data-word="' + escapeHtml(item.w) + '">' +
+              '<span class="word-id">' + (isExtra ? '★' : ('#' + item.id)) + '</span>' +
+              '<span class="hanzi-text">' + escapeHtml(item.w) + '</span>' +
+              '<span class="speak-icon">🔊</span>' +
+            '</div>' +
+            '<div class="card-top-right">' +
+              '<button class="status-btn ' + st + '" data-action="cycleStatus" data-word="' + escapeHtml(item.w) + '">' + stLabel + '</button>' +
+              (isExtra ? '<button class="del-btn" data-action="deleteCustomWord" data-id="' + escapeHtml(item.id) + '" title="Hapus">✕</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="meta-row">' +
+            '<span class="pinyin-text" data-action="revealCard">' + escapeHtml(item.py || "") + '</span>' +
+            (item.pos ? '<span class="pos-tag">' + escapeHtml(item.pos) + '</span>' : '') +
+            (isExtra ? '<span class="extra-badge">📌 Tambahan · Day ' + item.addedDay + '</span>' : '') +
+            '<span class="cat-tag">' + escapeHtml(item.cat) + '</span>' +
+          '</div>' +
+          '<div class="meaning" data-action="revealCard">' + escapeHtml(item.m) + '</div>' +
+        '</div>' +
+        (item.exRaw ? (
+          '<div class="example-box">' +
+            '<div>' +
+              '<div class="ex-zh">' + formatClickableChinese(item.exRaw) + '</div>' +
+              (item.exPy ? '<div class="ex-py" data-action="revealCard">' + escapeHtml(item.exPy) + '</div>' : '') +
+              (item.exId ? '<div class="ex-id" data-action="revealCard">' + escapeHtml(item.exId) + '</div>' : '') +
+            '</div>' +
+            '<button class="tool-btn" data-action="speakSentence" data-ex="' + encodeURIComponent(exPlain) + '" title="Dengar kalimat">🔊</button>' +
+          '</div>'
+        ) : '') +
+      '</div>';
+  }
+
+  function getCurrentLearnList() {
+    var all = getAllWords();
+    var q = state.search.trim().toLowerCase();
+    if (q) {
+      return all.filter(function(item) {
+        return item.w.indexOf(q) !== -1 ||
+          (item.py && item.py.toLowerCase().indexOf(q) !== -1) ||
+          item.m.toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    if (state.cat === "Perlu Diulang") return all.filter(function(x) { return getStatus(x) === "review"; });
+    if (state.cat === "Kurva Hari Ini") return getEbbinghausDueWords(state.day, true);
+    if (state.cat === "Kosakata Tambahan") return state.customWords.slice();
+    if (state.cat !== "Semua") return all.filter(function(x) { return x.cat === state.cat; });
+    return getPlannedWordsForDay(state.day).concat(getExtraWordsForDay(state.day));
+  }
+
+  function renderLearnMode() {
+    var root = document.getElementById("mainContent");
+    var blindCls = state.blindMode === "arti" ? " blind-arti" : (state.blindMode === "pinyin" ? " blind-pinyin" : "");
+
+    if (!state.search.trim() && state.cat === "Semua") {
+      var coreWords = getPlannedWordsForDay(state.day);
+      var extraWords = getExtraWordsForDay(state.day);
+      document.getElementById("viewTitle").textContent =
+        "Tugas Day " + state.day + " (" + coreWords.length + " Inti" + (extraWords.length ? (" + " + extraWords.length + " Tambahan") : "") + ")";
+
+      var html = '<div class="section-divider core"><span>📚 Kosakata Inti Day ' + state.day + ' (' + coreWords.length + ' kata)</span></div>';
+      html += '<div class="grid' + blindCls + '">' + coreWords.map(function(it, i) { return renderCardHtml(it, i); }).join("") + '</div>';
+
+      if (extraWords.length > 0) {
+        html += '<div class="section-divider extra"><span>✨ Kosakata Tambahan Day ' + state.day + ' (' + extraWords.length + ' kata)</span></div>';
+        html += '<div class="grid' + blindCls + '">' + extraWords.map(function(it, i) { return renderCardHtml(it, coreWords.length + i); }).join("") + '</div>';
+      }
+      root.innerHTML = html;
+      return;
+    }
+
+    var list = getCurrentLearnList();
+    document.getElementById("viewTitle").textContent =
+      state.search.trim() ? ("Hasil Pencarian (" + list.length + " kata)") : (state.cat + " (" + list.length + " kata)");
+
+    if (!list.length) {
+      root.innerHTML = '<div style="text-align:center;padding:44px;color:var(--muted);background:#fff;border-radius:16px;border:1px solid var(--border);">Belum ada kosakata di kategori ini.</div>';
+      return;
+    }
+    root.innerHTML = '<div class="grid' + blindCls + '">' + list.map(function(it, i) { return renderCardHtml(it, i); }).join("") + '</div>';
+  }
+
+  // =========================================================================
+  // 8. 自由范围自测（Uji Ingatan & Kuis 共用）
+  // =========================================================================
+  function buildTestPool() {
+    var sc = state.testScope;
+    var pool = [];
+    if (sc.preset === "ebbinghaus") {
+      pool = getEbbinghausDueWords(state.day, sc.onlyUnmastered);
+    } else if (sc.preset === "review_only") {
+      pool = getAllWords().filter(function(x) { return getStatus(x) === "review"; });
+    } else {
+      var f = Math.min(sc.fromDay, sc.toDay);
+      var t = Math.max(sc.fromDay, sc.toDay);
+      pool = getWordsInDayRange(f, t);
+      if (sc.onlyUnmastered) pool = pool.filter(function(x) { return getStatus(x) !== "mastered"; });
+    }
+
+    if (sc.shuffled && pool.length > 1) {
+      pool = pool.slice();
+      for (var i = pool.length - 1; i > 0; i--) {
+        var r = Math.floor(Math.random() * (i + 1));
+        var tmp = pool[i]; pool[i] = pool[r]; pool[r] = tmp;
+      }
+    }
+    return pool;
+  }
+
+  function renderScopeBarHtml() {
+    var sc = state.testScope;
+    var totalDays = getTotalDays();
+    var fromOpts = "", toOpts = "";
+    for (var d = 1; d <= totalDays; d++) {
+      fromOpts += '<option value="' + d + '"' + (sc.fromDay === d ? ' selected' : '') + '>Day ' + d + '</option>';
+      toOpts += '<option value="' + d + '"' + (sc.toDay === d ? ' selected' : '') + '>Day ' + d + '</option>';
+    }
+    return '' +
+      '<div class="scope-bar">' +
+        '<div class="scope-presets">' +
+          '<button class="pill' + (sc.preset === "range_unmastered" ? " active" : "") + '" data-action="setTestPreset" data-preset="range_unmastered">🎯 Day 1 ~ Day ' + state.day + ' Belum Hafal</button>' +
+          '<button class="pill eb-pill' + (sc.preset === "ebbinghaus" ? " active" : "") + '" data-action="setTestPreset" data-preset="ebbinghaus">📈 Kurva Hari Ini</button>' +
+          '<button class="pill review-pill' + (sc.preset === "review_only" ? " active" : "") + '" data-action="setTestPreset" data-preset="review_only">↻ Perlu Diulang</button>' +
+        '</div>' +
+        '<div class="scope-custom-row">' +
+          '<span>Rentang:</span>' +
+          '<span class="scope-select-box"><select id="scopeFromDay">' + fromOpts + '</select></span>' +
+          '<span>s/d</span>' +
+          '<span class="scope-select-box"><select id="scopeToDay">' + toOpts + '</select></span>' +
+          '<label class="scope-chk"><input type="checkbox" id="scopeOnlyUnmastered"' + (sc.onlyUnmastered ? ' checked' : '') + '> Hanya belum hafal</label>' +
+          '<label class="scope-chk"><input type="checkbox" id="scopeShuffleChk"' + (sc.shuffled ? ' checked' : '') + '> 🔀 Acak</label>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function refreshRecallPool() {
+    state.recallPool = buildTestPool();
+    state.recallIdx = 0;
+    state.recallRevealed = false;
+  }
+
+  function renderRecallMode() {
+    document.getElementById("viewTitle").textContent = "🔍 Uji Ingatan (" + state.recallPool.length + " kata)";
+    var root = document.getElementById("mainContent");
+    var html = renderScopeBarHtml();
+
+    if (!state.recallPool.length) {
+      html += '<div class="recall-wrap"><p style="color:var(--muted);padding:26px 0;">Hebat! Semua kata di rentang ini sudah hafal ★. Coba pilih rentang lain di atas.</p></div>';
+      root.innerHTML = html;
+      return;
+    }
+
+    if (state.recallIdx >= state.recallPool.length) state.recallIdx = 0;
+    var item = state.recallPool[state.recallIdx];
+    var exPlain = (item.exRaw || "").replace(/\|/g, "");
+
+    html += '' +
+      '<div class="recall-wrap">' +
+        '<div class="recall-header">' +
+          '<span>Progres: <strong>' + (state.recallIdx + 1) + ' / ' + state.recallPool.length + '</strong></span>' +
+          '<label style="cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:700;color:var(--primary-dark);">' +
+            '<input type="checkbox" id="recallShowPinyinChk"' + (state.recallShowPinyin ? ' checked' : '') + '> Tampilkan Pinyin' +
+          '</label>' +
+        '</div>' +
+        '<div class="recall-hanzi" data-action="speakWord" data-word="' + escapeHtml(item.w) + '">' + escapeHtml(item.w) + '</div>' +
+        '<div class="recall-sub">' +
+          (state.recallShowPinyin ? escapeHtml(item.py || "") : '<span style="color:var(--muted);font-size:12.5px;font-weight:500;">(Klik Hanzi untuk dengar suara)</span>') +
+          '<button class="tool-btn" data-action="speakWord" data-word="' + escapeHtml(item.w) + '">🔊 Dengar</button>' +
+        '</div>' +
+        (!state.recallRevealed ? (
+          '<button class="recall-reveal-btn" data-action="revealRecall">👁️ Lihat Arti & Contoh</button>' +
+          '<div style="margin-top:10px;"><button class="tool-btn" data-action="nextRecall">Lewati →</button></div>'
+        ) : (
+          '<div class="recall-answer-box">' +
+            '<div style="font-size:14px;font-weight:700;color:var(--primary-dark);margin-bottom:4px;">' + escapeHtml(item.py || "") + '</div>' +
+            '<div style="font-size:19px;font-weight:800;color:var(--text);margin-bottom:10px;">' + escapeHtml(item.m) + '</div>' +
+            (item.exRaw ? (
+              '<div class="example-box" style="background:#fff;border:1px solid var(--border);">' +
+                '<div>' +
+                  '<div class="ex-zh">' + formatClickableChinese(item.exRaw) + '</div>' +
+                  (item.exPy ? '<div class="ex-py">' + escapeHtml(item.exPy) + '</div>' : '') +
+                  (item.exId ? '<div class="ex-id">' + escapeHtml(item.exId) + '</div>' : '') +
+                '</div>' +
+                '<button class="tool-btn" data-action="speakSentence" data-ex="' + encodeURIComponent(exPlain) + '">🔊</button>' +
+              '</div>'
+            ) : '') +
+            '<div class="recall-actions">' +
+              '<button class="btn-forgot" data-action="gradeRecall" data-word="' + escapeHtml(item.w) + '" data-res="review">↻ Belum Hafal</button>' +
+              '<button class="btn-knew" data-action="gradeRecall" data-word="' + escapeHtml(item.w) + '" data-res="mastered">★ Sudah Hafal</button>' +
+            '</div>' +
+          '</div>'
+        )) +
+      '</div>';
+
+    root.innerHTML = html;
+  }
+
+  function refreshQuizPool() {
+    state.quizPool = buildTestPool();
+    state.quizIdx = 0;
+    state.quizAnswered = null;
+    state.quizScore = 0;
+    state.quizTotal = 0;
+    window._quizOpts = null;
+  }
+
+  function renderQuizMode() {
+    document.getElementById("viewTitle").textContent = "🎯 Kuis (Skor: " + state.quizScore + "/" + state.quizTotal + " · " + state.quizPool.length + " soal)";
+    var root = document.getElementById("mainContent");
+    var html = renderScopeBarHtml();
+
+    if (!state.quizPool.length) {
+      html += '<div class="recall-wrap"><p style="color:var(--muted);padding:26px 0;">Tidak ada soal di rentang ini. Silakan ubah rentang di atas.</p></div>';
+      root.innerHTML = html;
+      return;
+    }
+
+    if (state.quizIdx >= state.quizPool.length) state.quizIdx = 0;
+    var target = state.quizPool[state.quizIdx];
+
+    if (!window._quizOpts || window._quizTargetWord !== target.w) {
+      var all = getAllWords();
+      var others = all.filter(function(x) { return x.w !== target.w; })
+        .sort(function() { return Math.random() - 0.5; })
+        .slice(0, 3);
+      window._quizOpts = [target].concat(others).sort(function() { return Math.random() - 0.5; });
+      window._quizTargetWord = target.w;
+    }
+
+    html += '' +
+      '<div class="recall-wrap" style="text-align:left;">' +
+        '<div class="recall-header">' +
+          '<span>Soal <strong>' + (state.quizIdx + 1) + ' / ' + state.quizPool.length + '</strong></span>' +
+          '<button class="tool-btn" data-action="speakWord" data-word="' + escapeHtml(target.w) + '">🔊 Dengar Suara</button>' +
+        '</div>' +
+        '<div style="font-size:40px;font-weight:800;text-align:center;margin:6px 0 4px;">' + escapeHtml(target.w) + '</div>' +
+        '<div style="font-size:14px;font-weight:700;color:var(--primary-dark);text-align:center;margin-bottom:16px;">' + escapeHtml(target.py || "") + '</div>' +
+        '<div>' +
+          window._quizOpts.map(function(opt) {
+            var cls = "quiz-opt";
+            if (state.quizAnswered !== null) {
+              if (opt.w === target.w) cls += " correct";
+              else if (opt.w === state.quizAnswered) cls += " wrong";
+            }
+            return '<button class="' + cls + '" data-action="answerQuiz" data-opt="' + escapeHtml(opt.w) + '" data-target="' + escapeHtml(target.w) + '">' + escapeHtml(opt.m) + '</button>';
+          }).join("") +
+        '</div>' +
+        (state.quizAnswered !== null ? '<div style="text-align:right;margin-top:12px;"><button class="tool-btn primary" data-action="nextQuiz">Soal Berikutnya →</button></div>' : '') +
+      '</div>';
+
+    root.innerHTML = html;
+  }
+
+  // =========================================================================
+  // 9. 连播磨耳朵
+  // =========================================================================
+  function stopLoop() {
+    state.looping = false;
+    clearTimeout(state.loopTimer);
+    var btn = document.getElementById("loopBtn");
+    if (btn) { btn.classList.remove("active"); btn.textContent = "▶️ Putar"; }
+    document.querySelectorAll(".loop-active").forEach(function(el) { el.classList.remove("loop-active"); });
+  }
+
+  function startLoop() {
+    var list = getCurrentLearnList();
+    if (!list.length) { showToast("Tidak ada kata untuk diputar"); return; }
+    state.looping = true;
+    state.loopIdx = 0;
+    var btn = document.getElementById("loopBtn");
+    if (btn) { btn.classList.add("active"); btn.textContent = "⏹️ Stop"; }
+
+    function step() {
+      if (!state.looping) return;
+      var curList = getCurrentLearnList();
+      if (!curList.length) { stopLoop(); return; }
+      if (state.loopIdx >= curList.length) state.loopIdx = 0;
+      var item = curList[state.loopIdx];
+      document.querySelectorAll(".loop-active").forEach(function(el) { el.classList.remove("loop-active"); });
+      var cardEl = document.querySelector('[data-loop-idx="' + state.loopIdx + '"]');
+      if (cardEl) {
+        cardEl.classList.add("loop-active");
+        try { cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+      }
+      speakMandarin(item.w);
+      state.loopTimer = setTimeout(function() {
+        if (!state.looping) return;
+        if (item.exRaw) speakMandarin(item.exRaw);
+        state.loopIdx++;
+        state.loopTimer = setTimeout(step, 3400);
+      }, 1500);
+    }
+    step();
+  }
+
+  function renderAll() {
+    var isLearn = state.mode === "learn";
+    document.getElementById("filterSection").style.display = isLearn ? "block" : "none";
+    document.getElementById("searchSection").style.display = isLearn ? "block" : "none";
+
+    document.querySelectorAll(".mode-btn").forEach(function(btn) {
+      btn.classList.toggle("active", btn.dataset.val === state.mode);
+    });
+
+    renderEbbinghausPanel();
+    renderTabs();
+    if (state.mode === "learn") renderLearnMode();
+    else if (state.mode === "recall") renderRecallMode();
+    else renderQuizMode();
+  }
+
+  // =========================================================================
+  // 10. 全局统一 data-action 事件委托
+  // =========================================================================
+  document.addEventListener("click", function(e) {
+    var target = e.target.closest("[data-action]");
+    if (!target) return;
+    var act = target.dataset.action;
+
+    if (act === "setMode") {
+      stopLoop();
+      state.mode = target.dataset.val;
+      if (state.mode === "recall") { state.testScope.toDay = state.day; refreshRecallPool(); }
+      else if (state.mode === "quiz") { state.testScope.toDay = state.day; refreshQuizPool(); }
+      renderAll();
+    } else if (act === "selectDay") {
+      stopLoop();
+      state.cat = "Semua";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      state.day = parseInt(target.dataset.day, 10) || 1;
+      state.testScope.toDay = state.day;
+      saveState();
+      if (state.mode !== "learn") state.mode = "learn";
+      renderAll();
+    } else if (act === "selectCat") {
+      stopLoop();
+      state.cat = target.dataset.cat;
+      renderAll();
+    } else if (act === "launchEbbinghausRecall") {
+      stopLoop();
+      state.mode = "recall";
+      state.testScope.preset = "ebbinghaus";
+      state.testScope.onlyUnmastered = true;
+      refreshRecallPool();
+      renderAll();
+    } else if (act === "browseEbbinghausCards") {
+      stopLoop();
+      state.mode = "learn";
+      state.cat = "Kurva Hari Ini";
+      renderAll();
+    } else if (act === "speakWord") {
+      e.stopPropagation();
+      speakMandarin(target.dataset.word);
+    } else if (act === "speakSentence") {
+      e.stopPropagation();
+      speakMandarin(decodeURIComponent(target.dataset.ex));
+    } else if (act === "speakLookupWord") {
+      if (state.activeLookup) speakMandarin(state.activeLookup.w);
+    } else if (act === "lookupToken") {
+      e.stopPropagation();
+      lookupToken(target.dataset.tok);
+    } else if (act === "cycleStatus") {
+      e.stopPropagation();
+      var w = target.dataset.word;
+      var item = getAllWords().find(function(x) { return x.w === w; });
+      if (!item) return;
+      var cur = getStatus(item);
+      var next = cur === "none" ? "review" : (cur === "review" ? "mastered" : "none");
+      setStatus(item, next);
+      renderAll();
+    } else if (act === "deleteCustomWord") {
+      e.stopPropagation();
+      var delId = target.dataset.id;
+      state.customWords = state.customWords.filter(function(x) { return String(x.id) !== String(delId); });
+      saveState();
+      showToast("Kosakata tambahan dihapus");
+      renderAll();
+    } else if (act === "toggleSpeed") {
+      state.speed = state.speed === 1.0 ? 0.75 : 1.0;
+      target.textContent = state.speed === 1.0 ? "🔊 1.0x Normal" : "🐢 0.75x Pelan";
+      saveState();
+    } else if (act === "toggleLoop") {
+      if (state.looping) stopLoop();
+      else startLoop();
+    } else if (act === "revealCard") {
+      var card = target.closest(".card");
+      if (card) card.classList.toggle("revealed");
+    } else if (act === "clearSearch") {
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      renderAll();
+    } else if (act === "testVoice") {
+      speakMandarin("你好，欢迎每天学习中文！");
+    } else if (act === "setTestPreset") {
+      var p = target.dataset.preset;
+      state.testScope.preset = p;
+      if (p === "range_unmastered") {
+        state.testScope.fromDay = 1;
+        state.testScope.toDay = state.day;
+        state.testScope.onlyUnmastered = true;
+      }
+      if (state.mode === "recall") refreshRecallPool(); else refreshQuizPool();
+      renderAll();
+    } else if (act === "revealRecall") {
+      state.recallRevealed = true;
+      renderRecallMode();
+    } else if (act === "nextRecall") {
+      state.recallIdx++;
+      state.recallRevealed = false;
+      renderRecallMode();
+    } else if (act === "gradeRecall") {
+      var gw = target.dataset.word;
+      var res = target.dataset.res;
+      var gItem = getAllWords().find(function(x) { return x.w === gw; });
+      if (gItem) setStatus(gItem, res);
+      showToast(res === "review" ? "↻ Ditandai Perlu Diulang" : "★ Ditandai Sudah Hafal");
+      state.recallIdx++;
+      state.recallRevealed = false;
+      renderAll();
+    } else if (act === "answerQuiz") {
+      if (state.quizAnswered !== null) return;
+      var optW = target.dataset.opt;
+      var tarW = target.dataset.target;
+      state.quizAnswered = optW;
+      state.quizTotal++;
+      if (optW === tarW) {
+        state.quizScore++;
+      } else {
+        var tItem = getAllWords().find(function(x) { return x.w === tarW; });
+        if (tItem) setStatus(tItem, "review");
+      }
+      renderQuizMode();
+    } else if (act === "nextQuiz") {
+      state.quizIdx++;
+      state.quizAnswered = null;
+      renderQuizMode();
+    } else if (act === "markReviewLookup") {
+      if (state.activeLookup && state.activeLookup.foundBase) {
+        setStatus(state.activeLookup.foundBase, "review");
+        showToast("Ditandai Perlu Diulang ↻");
+        document.getElementById("wordLookupModal").classList.remove("show");
+        renderAll();
+      }
+    } else if (act === "quickAddFromExample") {
+      if (!state.activeLookup) return;
+      var nw = state.activeLookup.w;
+      var exists = state.customWords.some(function(x) { return x.w === nw; });
+      if (!exists) {
+        var newObj = {
+          id: "ex_" + Date.now(),
+          w: nw,
+          py: state.activeLookup.py || "",
+          pos: "",
+          cat: "Kosakata Tambahan",
+          m: state.activeLookup.m || "Kosakata tambahan",
+          exRaw: "", exPy: "", exId: "",
+          addedDay: state.day
+        };
+        state.customWords.push(newObj);
+        setStatus(newObj, "review");
+        showToast("Disimpan ke Kosakata Tambahan Day " + state.day + "!");
+      } else {
+        showToast("Kata ini sudah ada di Kosakata Tambahan");
+      }
+      document.getElementById("wordLookupModal").classList.remove("show");
+      renderAll();
+    } else if (act === "openSyncModal") {
+      document.getElementById("syncTextarea").value = JSON.stringify({
+        perDay: state.perDay,
+        day: state.day,
+        statusMap: state.statusMap,
+        customWords: state.customWords
+      });
+      document.getElementById("syncModal").classList.add("show");
+    } else if (act === "copySyncCode") {
+      var ta = document.getElementById("syncTextarea");
+      ta.select();
+      ta.setSelectionRange(0, 999999);
+      try {
+        document.execCommand("copy");
+        showToast("📋 Kode progres berhasil disalin!");
+      } catch (err) {
+        showToast("Silakan salin teks secara manual");
+      }
+    } else if (act === "restoreSyncCode") {
+      applyImportedJson(document.getElementById("syncTextarea").value.trim());
+    } else if (act === "exportJsonFile") {
+      try {
+        var dataStr = JSON.stringify({
+          perDay: state.perDay,
+          day: state.day,
+          statusMap: state.statusMap,
+          customWords: state.customWords
+        }, null, 2);
+        var blob = new Blob([dataStr], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "mandarin_progres_backup.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("⬇️ File backup (.json) berhasil diunduh!");
+      } catch (err) {
+        showToast("Gagal mengunduh file, gunakan Salin Kode");
+      }
+    } else if (act === "triggerImportFile") {
+      document.getElementById("importFileInput").click();
+    } else if (act === "openAddModal") {
+      document.getElementById("addModalTitle").textContent = "➕ Tambah Kosakata Baru (Day " + state.day + ")";
+      document.getElementById("addModal").classList.add("show");
+    } else if (act === "saveNewWord") {
+      var wIn = document.getElementById("addHanziIn").value.trim();
+      var mIn = document.getElementById("addArtiIn").value.trim();
+      if (!wIn || !mIn) { showToast("Isi Hanzi dan Arti terlebih dahulu"); return; }
+      var added = {
+        id: "c_" + Date.now(),
+        w: wIn,
+        py: document.getElementById("addPinyinIn").value.trim(),
+        pos: "",
+        cat: "Kosakata Tambahan",
+        m: mIn,
+        exRaw: document.getElementById("addExZhIn").value.trim(),
+        exPy: "",
+        exId: document.getElementById("addExIdIn").value.trim(),
+        addedDay: state.day
+      };
+      state.customWords.push(added);
+      setStatus(added, "review");
+      document.getElementById("addHanziIn").value = "";
+      document.getElementById("addPinyinIn").value = "";
+      document.getElementById("addArtiIn").value = "";
+      document.getElementById("addExZhIn").value = "";
+      document.getElementById("addExIdIn").value = "";
+      document.getElementById("addModal").classList.remove("show");
+      showToast("Berhasil ditambahkan ke Day " + state.day + "!");
+      renderAll();
+    } else if (act === "closeModals") {
+      document.querySelectorAll(".modal-mask").forEach(function(m) { m.classList.remove("show"); });
+    } else if (act === "closeModalOnMask") {
+      if (e.target.classList.contains("modal-mask")) e.target.classList.remove("show");
+    }
+  });
+
+  function applyImportedJson(rawText) {
+    try {
+      var parsed = JSON.parse(rawText);
+      if (parsed.statusMap) Object.assign(state.statusMap, parsed.statusMap);
+      if (Array.isArray(parsed.customWords)) state.customWords = parsed.customWords;
+      if (parsed.perDay) state.perDay = parseInt(parsed.perDay, 10) || 20;
+      if (parsed.day) state.day = parseInt(parsed.day, 10) || 1;
+      saveState();
+      document.getElementById("syncModal").classList.remove("show");
+      showToast("✅ Progres berhasil dipulihkan!");
+      renderAll();
+    } catch (err) {
+      showToast("Format kode/file tidak valid");
+    }
+  }
+
+  document.addEventListener("change", function(e) {
+    if (e.target.id === "perDaySelect") {
+      state.perDay = parseInt(e.target.value, 10) || 20;
+      state.day = 1;
+      saveState();
+      renderAll();
+    } else if (e.target.id === "blindSelect") {
+      state.blindMode = e.target.value;
+      renderLearnMode();
+    } else if (e.target.id === "scopeFromDay") {
+      state.testScope.fromDay = parseInt(e.target.value, 10) || 1;
+      state.testScope.preset = "custom";
+      if (state.mode === "recall") refreshRecallPool(); else refreshQuizPool();
+      renderAll();
+    } else if (e.target.id === "scopeToDay") {
+      state.testScope.toDay = parseInt(e.target.value, 10) || state.day;
+      state.testScope.preset = "custom";
+      if (state.mode === "recall") refreshRecallPool(); else refreshQuizPool();
+      renderAll();
+    } else if (e.target.id === "scopeOnlyUnmastered") {
+      state.testScope.onlyUnmastered = e.target.checked;
+      if (state.mode === "recall") refreshRecallPool(); else refreshQuizPool();
+      renderAll();
+    } else if (e.target.id === "scopeShuffleChk") {
+      state.testScope.shuffled = e.target.checked;
+      if (state.mode === "recall") refreshRecallPool(); else refreshQuizPool();
+      renderAll();
+    } else if (e.target.id === "recallShowPinyinChk") {
+      state.recallShowPinyin = e.target.checked;
+      renderRecallMode();
+    } else if (e.target.id === "importFileInput") {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) { applyImportedJson(ev.target.result); };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+  });
+
+  document.getElementById("searchInput").addEventListener("input", function(e) {
+    state.search = e.target.value;
+    renderAll();
+  });
+
+  function bootstrapApp() {
+    try {
+      loadState();
+      initVoices();
+      var perSel = document.getElementById("perDaySelect");
+      if (perSel) perSel.value = String(state.perDay);
+      var spBtn = document.getElementById("speedBtn");
+      if (spBtn) spBtn.textContent = state.speed === 1.0 ? "🔊 1.0x Normal" : "🐢 0.75x Pelan";
+      renderAll();
+    } catch (err) {
+      var banner = document.getElementById("errorBanner");
+      if (banner) {
+        banner.style.display = "block";
+        banner.textContent = "Terjadi kesalahan saat memuat: " + (err && err.message ? err.message : String(err));
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootstrapApp);
+  } else {
+    bootstrapApp();
+  }
+})();
+</script>
+</body>
+</html>
